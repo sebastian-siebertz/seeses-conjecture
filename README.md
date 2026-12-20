@@ -8,6 +8,8 @@ Sebastian Siebertz
 
 The paper proves that every class of finite graphs of unbounded cliquewidth admits a single monadic second-order transduction that produces all finite graphs. It follows that every class of finite graphs with a decidable MSO theory has bounded cliquewidth. The paper also treats countably infinite graphs.
 
+[Version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25441719) · [GitHub release](https://github.com/sebastian-siebertz/seeses-conjecture/releases/tag/v1.0.0)
+
 ## What Lean checks
 
 Start with [Seese.lean](Seese.lean). The theorem `Seese.main_results` gives the main results under two hypotheses from the literature. The theorem `Seese.paper_results` includes the further consequences and uses eight literature hypotheses in total.
