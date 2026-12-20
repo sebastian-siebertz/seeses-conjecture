@@ -1,0 +1,43 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\captionsetup{type=figure}
+\begin{tikzpicture}[paper,
+  leaf/.style={circle,draw=slate,fill=white,inner sep=.3pt,minimum size=6.2mm},
+  op/.style={rounded corners=3pt,minimum height=5.8mm,minimum width=12.4mm,
+     font=\small\sffamily,inner sep=2pt},
+  joinop/.style={op,draw=teal,fill=teal!8,text=teal},
+  unionop/.style={op,draw=blue,fill=blue!7,text=blue}]
+  \node[fig title] at (1.7,.75) {One expression};
+  \node[fig title] at (7,.75) {The graph};
+  \node[fig title] at (12.3,.75) {Another expression};
+  \node[joinop] (jl) at (1.7,0) {Join};
+  \node[leaf] (al) at (.25,-1.17) {$a$};
+  \node[leaf] (bl) at (1.48,-1.17) {$b$};
+  \node[unionop] (ul) at (3.03,-1.17) {Union};
+  \node[leaf] (xl) at (2.37,-2.36) {$x$};
+  \node[leaf] (yl) at (3.69,-2.36) {$y$};
+  \draw (jl)--(al) (jl)--(bl) (jl)--(ul) (ul)--(xl) (ul)--(yl);
+  \node[leaf] (a) at (7,0) {$a$};
+  \node[leaf] (b) at (7,-2.36) {$b$};
+  \node[leaf] (x) at (5.8,-1.18) {$x$};
+  \node[leaf] (y) at (8.2,-1.18) {$y$};
+  \draw[teal,line width=.9pt] (a)--(x)--(b)--(y)--(a)--(b);
+  \node[joinop] (jr) at (12.3,0) {Join};
+  \node[joinop] (j) at (11.17,-1.17) {Join};
+  \node[unionop] (ur) at (13.43,-1.17) {Union};
+  \node[leaf] (ar) at (10.59,-2.36) {$a$};
+  \node[leaf] (br) at (11.75,-2.36) {$b$};
+  \node[leaf] (xr) at (12.85,-2.36) {$x$};
+  \node[leaf] (yr) at (14.01,-2.36) {$y$};
+  \draw (jr)--(j) (jr)--(ur) (j)--(ar) (j)--(br) (ur)--(xr) (ur)--(yr);
+  \draw[arrow,slate] (4.02,-1.18)--(5.1,-1.18);
+  \draw[arrow,slate] (10.16,-1.18)--(8.9,-1.18);
+\end{tikzpicture}
+\caption{Here a join adds all edges between different inputs, while a union adds none.
+On the left the root adds the edge~$ab$ along with the other four edges.
+On the right the lower join already adds~$ab$.
+In both trees the lowest common ancestor of~$x$ and~$y$ is a union, so they are not adjacent.}
+\label{fig:two-expressions}
+\end{minipage}
+\end{center}

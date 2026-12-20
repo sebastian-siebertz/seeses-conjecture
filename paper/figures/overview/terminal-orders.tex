@@ -1,0 +1,23 @@
+\begin{proofpanel}
+  \foreach \x/\side/\name/\col/\hi/\first/\last in {0/X/x/ochre/.7/1/2,7.44/Y/y/teal/0/2/1}{
+    \begin{scope}[xshift=\x cm]
+      \node[sk head] at (.51,1.21) {Rows of~$\side$};
+      \foreach \j/\v in {0/b,1/c,2/a}
+        \node at (.7*\j,.59) {$\v$};
+      \foreach \i/\j in {1/0,2/1}
+        \node at (-.76,-.60*\j) {$\name_\i$};
+      \ifnum\first=1
+        \skbits{0}{0}{0,0,1}
+      \else
+        \skbits{0}{0}{1,0,0}
+      \fi
+      \skbits{0}{-.6}{0,1,0}
+      \draw[\col,thick,rounded corners=1.6pt] (\hi-.33,.88) rectangle (\hi+.33,-.91);
+      \draw[sk step] (2.12,-.28)--(3.21,-.28);
+      \node[sk label] at (4.39,.54) {Order on~$\side$};
+      \node[sk vertex,draw=\col,fill=\col!9] at (3.77,-.28) {$\name_{\first}$};
+      \node at (4.39,-.28) {$<$};
+      \node[sk vertex,draw=\col,fill=\col!9] at (5.01,-.28) {$\name_{\last}$};
+    \end{scope}}
+\panelcaption{terminal-orders}{Take~$b,c,a$ as our order on~$V$ in \cref{fig:sketch-bridge}. The rows of~$X$ first differ at~$c$, so~$x_1$ comes first. The rows of~$Y$ already differ at~$b$, so~$y_2$ comes first. We need these orders only to test parity.}
+\end{proofpanel}

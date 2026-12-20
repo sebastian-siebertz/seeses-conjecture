@@ -1,0 +1,22 @@
+\begin{proofpanel}
+  \foreach \x/\title in {0/Identity matrix,5/Half-graph}{
+    \begin{scope}[xshift=\x cm]
+      \node[sk head] at (1.05,.72) {\title};
+      \foreach \i in {0,...,3}\foreach \j in {0,...,3}{
+        \ifnum\i=\j
+          \node[sk cell,fill=teal!16,draw=teal,text=teal] at (.7*\j,-.59*\i) {$1$};
+        \else
+          \pgfmathtruncatemacro{\entry}{\x>0 && \i<\j}
+          \node[sk cell,fill=soft!44] at (.7*\j,-.59*\i) {$\entry$};
+        \fi}
+    \end{scope}}
+  \node[sk head] at (11.08,.72) {The resulting matching};
+  \foreach \i in {0,...,3}{
+    \draw[teal,line width=1.1pt] (10.03,-.59*\i)--(12.13,-.59*\i);
+    \node[dark vertex] at (10.03,-.59*\i) {};
+    \node[vertex] at (12.13,-.59*\i) {};
+    \node[anchor=east] at (9.9,-.59*\i) {$x_{\the\numexpr\i+1\relax}$};
+    \node[anchor=west] at (12.26,-.59*\i) {$y_{\the\numexpr\i+1\relax}$};}
+  \draw[sk step] (8,-.88)--(9.05,-.88);
+\panelcaption{diagonals}{The highlighted entries pair each row with a different column. In the half-graph, row~$2$ has a one in columns~$2,3,4$. Of these, column~$2$ has the smallest set of ones under inclusion, so we match~$x_2$ with~$y_2$.}
+\end{proofpanel}

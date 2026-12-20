@@ -1,0 +1,30 @@
+\begin{proofpanel}
+  \node[sk head] at (1,1.22) {Matrix};
+  \node[sk head] at (6,1.22) {Sets of rows};
+  \node[sk head] at (10.53,1.22) {First members};
+  \foreach \i/\r in {0/a,1/b,2/c,3/d,4/e}{
+    \node at (-.88,-.62*\i) {$\r$};
+    \node at (4.12,-.62*\i) {$\r$};}
+  \foreach \j/\v/\s in {0/c/C,1/d/D,2/e/E}{
+    \node at (\j,.64) {$\v$};
+    \node at (5+\j,.64) {$\s$};
+    \draw[guide] (5+\j,0)--(5+\j,-2.48);
+    \foreach \i in {0,...,4}{
+      \pgfmathtruncatemacro{\bit}{(\i==\j || (\j==0 && \i==4) || (\j==1 && \i==2)) ? 1 : 0}
+      \ifnum\bit=1
+        \node[sk cell,fill=teal!11,text=teal] at (\j,-.62*\i) {$1$};
+        \node[sk dot,fill=teal,draw=teal] at (5+\j,-.62*\i) {};
+      \else
+        \node[sk cell,fill=soft!44] at (\j,-.62*\i) {$0$};
+      \fi}
+    \draw[ochre,rounded corners=2pt] (\j-.31,-.62*\j-1.51) rectangle ++(.62,.54);
+    \node[sk dot,draw=ochre,fill=white,thick,minimum size=7pt] at (5+\j,-.62*\j-1.24) {};
+    \draw[teal,thick] (5+\j,-.62*\j) circle (.21);}
+  \draw[sk step] (2.59,-1.24)--(3.55,-1.24);
+  \draw[sk step] (7.64,-1.24)--(8.60,-1.24);
+  \foreach \j/\s/\r in {0/C/a,1/D/b,2/E/c}{
+    \node at (9.85,-.83*\j-.41) {$\s$};
+    \draw[arrow,slate] (10.22,-.83*\j-.41)--(10.84,-.83*\j-.41);
+    \node[sk vertex,fill=teal!10,draw=teal] at (11.32,-.83*\j-.41) {$\r$};}
+\panelcaption{common}{Each filled dot marks a one in the corresponding column. The open dots mark the rows we add, namely~$c$ for column~$c$,~$d$ for column~$d$ and~$e$ for column~$e$. For the order~$a,b,c,d,e$ the first member of each set is circled.}
+\end{proofpanel}

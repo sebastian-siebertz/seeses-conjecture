@@ -1,0 +1,215 @@
+\section{Connecting two sets of vertices by a matching}\label{sec:linkages}
+
+We can now give the graph-theoretic part of the proof of \cref{t:main}.
+From this point until the end of the section we assume \cref{t:activation}.
+All ranks in this section are taken over the two-element field~$\F$.
+
+\subsection{Well-linked sets}
+
+Let~$A$ be the adjacency matrix of a graph~$G$.
+Recall that the cut-rank of~$U$ is the rank of the matrix~$A[U,V(G)\setminus U]$.
+A set~$W$ of vertices is \emph{well-linked} if, for every set~$U\subseteq V(G)$,
+\[
+                     \rho(U)\ge\min\{|W\cap U|,|W\setminus U|\}.
+\]
+
+In other words, the rank of every cut is at least the number of vertices of~$W$ on the side containing fewer of them.
+
+The following consequence of the work of Oum and Seymour~\cite{OS} explains our interest in well-linked sets.
+It is usually stated in terms of rankwidth, see for example~\cite[Facts 18.5 and 18.8]{DMT}.
+Indeed, unbounded cliquewidth implies unbounded rankwidth, and a graph of rankwidth greater than~$k$ contains a well-linked set of size~$k$.
+
+\begin{lemma}\label{l:welllinked}
+Every class of graphs of unbounded cliquewidth contains graphs with arbitrarily large well-linked sets.
+\end{lemma}
+
+
+\subsection{Reading the matrix from either end}
+
+We work with a well-linked set~$W$ inducing a clique or an independent set.
+By Ramsey's theorem~\cite{Ramsey} we may still take~$W$ arbitrarily large, since every subset of a well-linked set is well-linked.
+The only point of this choice is that all entries between disjoint subsets of~$W$ are the same.
+
+Fix disjoint sets~$X,Y\subseteq W$ of the same size~$k\ge 1$.
+Every cut separating them has rank at least~$k$.
+We choose~$V$ inclusion-minimal so that in the graph induced by~$X\cup V\cup Y$ every cut separating~$X$ from~$Y$ still has rank at least~$k$.
+We may start with the whole graph and delete vertices outside~$X\cup Y$ as long as this condition is met.
+Write~$G'$ for the resulting graph and~$A$ for its adjacency matrix.
+In \cref{fig:sketch-bridge} we need all three internal vertices, since deleting any one of them leaves just one path between the two sides.
+\begin{repeatfigure}
+\input{figures/overview/bridge}
+\end{repeatfigure}
+
+Call a set~$S$ \emph{tight} if in~$G'$ it contains~$X$, misses~$Y$ and has cut-rank exactly~$k$.
+For example, both~$X$ and~$X\cup V$ are tight.
+We will use the vertex deletion argument in the proof of Lee and Oum~\cite[Lemma~4.2]{LeeOum} to recognize one new column at a time.
+
+\begin{lemma}\label{l:two}
+The two matrices
+\[
+             A[X\cup V,V]\qquad\text{and}\qquad A[Y\cup V,V]
+\]
+have full column rank and admit activation orders starting with~$X$ and~$Y$, respectively.
+\end{lemma}
+
+\begin{proof}
+Tight sets are closed under intersection by submodularity of cut-rank~\cite[Corollary~4.2]{Oum}.
+Indeed, the sum of the cut-ranks of the intersection and the union is at most~$2k$ and each is at least~$k$.
+
+Read~$X$ first.
+As long as some vertex of~$V$ remains unread, take an inclusion-minimal tight set~$U$ containing an unread vertex and choose such a vertex~$v\in U$.
+We show that we can read~$v$ next.
+
+By minimality of~$V$, deleting~$v$ leaves a cut separating~$X$ from~$Y$ of rank less than~$k$.
+Write its sides as~$C$ and~$R$, with~$X\subseteq C$.
+Putting~$v$ back on either side restores the rank to at least~$k$ and increases it by at most one.
+Thus~$A[C,R]$ has rank~$k-1$, and both~$C$ and~$C\cup\{v\}$ are tight.
+
+Since~$U\cap(C\cup\{v\})$ is tight and contains~$v$, minimality gives~$U\subseteq C\cup\{v\}$.
+Consequently~$U\setminus\{v\}=U\cap C$ is tight as well.
+By the same minimality, we have already read all rows of~$U\setminus\{v\}$.
+
+On the columns of~$R$, row~$v$ is independent of the rows of~$C$.
+It stays independent when we keep just the rows in~$U$ and add all remaining columns outside~$U$.
+Hence deleting row~$v$ from the matrix across the cut of~$U$ drops its rank from~$k$ to~$k-1$.
+Adding column~$v$ now gives the matrix across the cut of~$U\setminus\{v\}$, again of rank~$k$.
+\input{figures/tight}
+
+Thus on rows we have already read, column~$v$ is independent of all other unread columns.
+In particular, of any two columns the first differs from the second on a row before both.
+This gives an activation order.
+It also follows that no nonempty set of columns sums to zero, since its first column is independent of the others on the rows already read.
+Interchanging~$X$ and~$Y$ proves the assertion for the other matrix.
+\end{proof}
+
+We can mark the sets~$X,Y,V$ by unary parameters.
+We do not have to test the rank condition or find the tight sets in MSO.
+
+\subsection{Ordering the third set from a small separator}
+
+Let~$\mathcal M$ consist of the two matrices with columns~$V$ in \cref{l:two} as the graph in~$\cC$ and the sets~$X,Y,V$ vary.
+We can obtain every matrix in this family by the same MSO transduction.
+We mark the initial rows and the set~$V$ and use adjacency for the entries.
+If a first-order transduction produces all finite graphs from~$\mathcal M$, composing the two transductions shows that~$\cC$ is universal by \cref{l:composition,l:copies}.
+
+We can therefore concentrate on the case in which~$\mathcal M$ is monadically dependent.
+By \cref{l:two} every matrix in~$\mathcal M$ admits an activation order.
+We can now apply \cref{t:activation} to the whole family and translate the resulting formulas back to the original graphs by \cref{l:composition}.
+Thus we obtain two descriptions of every vertex of~$V$ with the same bound on their lengths, independent of the size of~$X$ and~$Y$.
+The first uses entries from~$X\cup V$ and the second uses entries from~$Y\cup V$.
+Each family of descriptions is injective and gives an acyclic directed graph.
+The two orders witnessing acyclicity may be quite different.
+
+Let~$J$ be the undirected graph on~$X\cup V\cup Y$ in which we join each vertex of~$V$ to all the vertices mentioned in either of its tuples.
+By \cref{l:arcs}, we can mark any set of edges of~$J$.
+We use two separate sets of unary predicates, one for each family of descriptions.
+
+Starting with a linear order on some set~$S$, we would like to use \cref{l:order} to order the vertices of~$V$.
+We show that any separator~$S$ of bounded size between~$X$ and~$Y$ in~$J$ will do.
+We can order~$S$ simply by giving each of its vertices a different color.
+Since we have read the matrix from both ends, we can then choose for each vertex of~$V\setminus S$ a description that uses only vertices of~$V\cup S$.
+
+\begin{lemma}\label{l:sep}
+Fix an integer~$h$.
+If there is a set~$S$ of at most~$h$ vertices of~$J$ such that no component of~$J-S$ meets both~$X$ and~$Y$, we can construct a linear order on~$V$ in MSO.
+The set~$S$ may contain vertices of~$X$ or~$Y$.
+\end{lemma}
+
+\begin{proof}
+Mark the vertices of~$S$ in any order by \cref{l:marks}.
+One more color divides~$J-S$ into two sides, one containing~$X\setminus S$ and the other containing~$Y\setminus S$, with no edge between them.
+We can check these conditions directly in MSO.
+
+For each vertex of~$V\setminus S$ use the description from the opposite end and include its side in its color, as in \cref{fig:separator}.
+For example, on the side of~$X$ the entries belong to~$Y\cup V$.
+An entry outside~$S$ must be on the same side as the vertex that lists it, so it must belong to~$V$.
+The same argument works on the other side.
+Thus the descriptions are still distinct, and any directed cycle would have to lie on one side, where we use only one family of descriptions.
+We can therefore apply \cref{l:order} to~$V\setminus S$ with the given order on~$S$.
+We may order the two sides in turn and put~$S\cap V$ first, in its given order.
+\end{proof}
+
+\input{figures/separator}
+
+\subsection{From an order to a matching}
+
+We now use the fact that we chose~$W$ to induce a clique or an independent set.
+It allows us to extend an order on~$V$ to the whole graph~$G'$.
+We can then use two results on vertex-minors.
+
+Recall that a \emph{local complementation} at a vertex reverses adjacency between every two distinct neighbors of that vertex.
+We obtain a \emph{vertex-minor} by a sequence of local complementations and vertex deletions.
+For instance, on a path we can join the two neighbors of an internal vertex by complementing locally at this vertex and then deleting it, as shown in \cref{fig:sketch-bridge}.
+
+\begin{lemma}\label{l:minor}
+Given a linear order on~$V$, we can construct in MSO a zero-one matrix of rank~$k$ with rows~$X$ and columns~$Y$.
+\end{lemma}
+
+\begin{proof}
+The cut separating~$X$ from~$V\cup Y$ has rank~$k=|X|$, so its rows are distinct.
+They all agree on~$Y$.
+Thus we can order~$X$ by comparing its rows lexicographically on the ordered set~$V$.
+For any two distinct rows we simply find the first position where they differ and put the row with a zero there first.
+In the same way we can order~$Y$.
+Concatenating the orders on~$X$,~$V$ and~$Y$ gives an order on~$G'$.
+
+By Oum's linking theorem~\cite[Theorem~6.1]{Oum}, the graph~$G'$ has a vertex-minor on~$X\cup Y$ in which the cut between~$X$ and~$Y$ has rank~$k$.
+By Courcelle and Oum~\cite[Corollary~6.4 and Theorem~6.5(1)]{CO} we can obtain this graph by a fixed MSO transduction with a predicate for even cardinality.
+Here it matters that we get the vertex-minor on the very vertices we chose.
+Their construction first changes the edge relation on the original vertex set and then takes the subgraph induced by a marked set, in our case~$X\cup Y$.
+
+Since we have ordered~$G'$, we can express the extra predicate in MSO.
+The empty set is even.
+On a nonempty set we alternate two colors in the given order and test whether the first and last vertices have different colors.
+The adjacency matrix of the vertex-minor between~$X$ and~$Y$ is the desired matrix.
+\end{proof}
+
+\subsection{One formula for all matching sizes}\label{sec:mainproof}
+
+We now have two ways to obtain a matching.
+We can use paths in~$J$, or we can use a small separator to order~$V$ and obtain a vertex-minor on~$X\cup Y$.
+Only the second formula depends on the size of the separator.
+If the first formula does not suffice, we can choose arbitrarily large subsets of~$P$ and~$Q$ on which the same bound on the size of the separator works for all further choices of~$X$ and~$Y$.
+
+\begin{lemma}\label{l:matchingstep}
+Suppose that the family~$\mathcal M$ of matrices in \cref{l:two} is monadically dependent.
+In graphs from~$\cC$ let us be given pairs~$P,Q$ of disjoint sets with~$P\cup Q$ well-linked and inducing a clique or an independent set and~$\min\{|P|,|Q|\}$ arbitrarily large.
+We can choose pairs of arbitrarily large subsets~$P_0\subseteq P$ and~$Q_0\subseteq Q$ and one MSO formula with unary parameters such that the following holds.
+For every~$h$ there is an~$s$ such that a matching of size~$h$ is available by this formula between any two sets~$X\subseteq P_0$ and~$Y\subseteq Q_0$ of size at least~$s$ each.
+\end{lemma}
+
+
+\begin{proof}
+Whenever we pick the same positive number of vertices from~$P$ and~$Q$ as~$X$ and~$Y$, every cut separating them has rank at least~$|X|$.
+Thus we can choose~$V$ as above and form~$J$ using the two families of descriptions from \cref{t:activation}.
+
+For our first formula, mark~$X,Y,V$ and use \cref{l:marks} to make the two constructions independently.
+By \cref{l:arcs} we can mark the edges of any family of vertex-disjoint paths from~$X$ to~$Y$ in~$J$.
+Pair two endpoints if they are connected by marked edges.
+By \cref{l:reach,l:composition} this gives a single MSO formula on the original graph, independent of the number of paths.
+
+If this formula works for the given pairs~$P,Q$, we are done.
+Otherwise there is a fixed~$h_0$ and there are pairs of arbitrarily large subsets~$P_0,Q_0$ between which no matching of size~$h_0$ is available by the first formula.
+Keep these pairs.
+The same bound holds for every further choice of subsets and for every choice of the parameters.
+
+Take equally large nonempty sets~$X\subseteq P_0$ and~$Y\subseteq Q_0$ and form~$J$ as before.
+There are fewer than~$h_0$ vertex-disjoint paths between~$X$ and~$Y$ in~$J$, so by Menger's theorem~\cite{Menger} fewer than~$h_0$ vertices meet all such paths.
+We may use vertices of~$X$ and~$Y$ in this separator.
+By \cref{l:sep,l:minor} we can now define a matrix of full rank between~$X$ and~$Y$.
+Since~$h_0$ is fixed, the same formulas work for all our choices.
+
+We now apply \cref{l:matrix} to obtain a second formula.
+This formula may depend on~$h_0$, but it works for every desired matching size~$h$.
+Indeed, given~$h$, take~$s$ as in \cref{l:matrix}.
+If~$X$ and~$Y$ each have at least~$s$ vertices, we choose~$s$ vertices from each and carry out the construction above.
+The resulting matrix has~$s$ distinct rows, so the second formula gives us a matching of size~$h$ between~$X$ and~$Y$.
+\end{proof}
+
+We can now finish the first part of the proof.
+\begin{proof}[Proof of \cref{t:main}, assuming \cref{t:activation}]
+If~$\mathcal M$ is monadically independent, we obtain all finite graphs by composition as explained after \cref{l:two}.
+Otherwise, by \cref{l:welllinked} and Ramsey's theorem, we can take arbitrarily large well-linked sets that induce a clique or an independent set and split each into two nearly equal parts~$P,Q$.
+By \cref{l:matchingstep} we obtain the matchings required in \cref{l:ramsey}, which gives us all finite graphs.
+\end{proof}
+\FloatBarrier

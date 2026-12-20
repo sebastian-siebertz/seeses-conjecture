@@ -1,0 +1,12 @@
+\begin{proofpanel}
+  \foreach \x/\r/\c/\sumrows/\bits in {0/x/a/x/{1,0,0},5/a/b/a/{0,1,0},10/b/c/{x+b}/{0,0,1}}{
+    \begin{scope}[xshift=\x cm]
+      \node[sk head] at (1.1,.98) {Read row~$\r$};
+      \foreach \i/\j in {0/a,1/b,2/c}\node at (.68+.7*\i,.41) {$\j$};
+      \node[anchor=east] at (.21,-.19) {$\sumrows$};
+      \edef\pattern{\noexpand\skbits{.68}{-.19}{\bits}}\pattern
+      \node[sk label] at (1.1,-.87) {This isolates column~$\c$};
+    \end{scope}}
+  \foreach \x in {2.98,7.98}\draw[sk step] (\x,0)--++(1.05,0);
+\panelcaption{read}{One possible reading order for the path in \cref{fig:path}. Among columns~$a,b,c$, row~$x$ distinguishes~$a$ from the other two. Once we have read row~$a$, we can already tell all three columns apart. We choose to read row~$b$ next. Adding rows~$x$ and~$b$ then leaves a single one in column~$c$.}
+\end{proofpanel}

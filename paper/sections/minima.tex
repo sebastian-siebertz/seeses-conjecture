@@ -1,0 +1,225 @@
+\section{Choosing earlier rows}\label{sec:minima}
+
+We now begin the second part of the proof.
+It remains to prove \cref{t:activation}, and from here on we can work entirely with matrices.
+Recall that the rows are~$X\cup V$ and the columns are~$V$.
+We know that the matrix admits an activation order, but our formulas have no access to such an order.
+Our aim is to give each column~$v$ a color and a short list of earlier rows that together identify~$v$.
+
+
+\paragraph{The connection with learning theory.}
+The question of how to identify each column by a color and a few earlier rows is closely related to learning theory.
+Think of the columns as concepts on the set of rows.
+An example for column~$v$ consists of a row~$y$ and the entry~$E(y,v)$.
+To \emph{teach} the column we give enough examples to tell it apart from all the others~\cite{Goldman}.
+In \emph{recursive teaching} we teach the columns one at a time, and at each step we need only tell the current column apart from those we have yet to teach.
+The least number~$k$ such that in some order we can teach each column with at most~$k$ examples is the \emph{recursive teaching dimension} \mbox{\cite[Theorem~29]{Zilles}}.
+
+For the matrices in \cref{t:activation} the recursive teaching dimension is bounded.
+By results of Chen, Cheng and Tang~\cite{CCT} and Hu et al.~\cite{Hu}, it suffices to bound the \emph{VC-dimension}, that is, the largest number of rows on which every zero-one pattern occurs in some column.
+On~$n$ such rows we could obtain any graph on~$n$ vertices by marking the rows and, for each edge, a column with ones on just its two ends among the marked rows.
+Monadic dependence therefore gives the desired bound.
+
+It is tempting to teach the columns in the order in which we read the corresponding rows.
+There is, however, an important difference between the two orders.
+The teaching order tells us which other columns we still have to rule out, while the activation order tells us which rows we may use.
+In general we cannot require these orders to agree if we want a bounded number of examples per column.
+Even when we teach the very first column, recursive teaching allows us to use any row.
+
+Suppose for a moment that we knew, for each column~$v$, the set~$A_v$ of rows before row~$v$ in a common activation order.
+By a theorem of Eshel and Kaplan~\cite[Theorem~14]{EK} we could describe all entries of~$v$ on~$A_v$ by a first-order formula from a fixed finite list with a bounded number of parameters from~$A_v$.
+We apply their theorem to~$E(y,v)$ with~$v$ as the object and~$y$ as the parameter, using the common bound on the VC-dimension.
+If~$A_v$ has at most one row, a constant formula suffices.
+Recording the formula in the color and listing its parameters would give us distinct descriptions, since any two columns differ on a row before both.
+
+The proof of Eshel and Kaplan uses ideas from sample compression~\cite{MY} and recursive teaching~\cite{Zilles,CCT,Hu}.
+Chernikov's theorem on proper sample compression~\cite[Theorem~1.2]{Chernikov} even lets us recover a column agreeing with~$v$ on~$A_v$ from a bounded number of labeled examples there and a bounded amount of extra information.
+By activation this column must be~$v$.
+
+For a common set of at least two rows, the argument of Duron, M\"ahlmann and Toru\'nczyk~\cite[Lemma~3.1]{DMTU} allows us to choose the tuples of Eshel and Kaplan for a large subset of the columns using first-order formulas with unary parameters.
+The problem we have to resolve is that \cref{t:activation} requires us to describe \emph{all} columns at once in~MSO, without being given the sets~$A_v$.
+
+We will show that whenever two distinct columns would otherwise receive the same description, we can find a single row on which they differ.
+For each column we ask a bounded number of questions and record in its color the entry on every row we find.
+We arrange the questions so that two columns with the same color and list give the same answers.
+Suppose now that two distinct columns receive the same color and list.
+In \cref{sec:finite} we show that one of the common answers must then be a row on which the columns differ.
+But in this case we would have recorded different entries in their colors.
+
+\paragraph{Asking for an earlier row.}
+Let us start with a simple example.
+For each column~$v$ we would like to know the first row before~$v$ on which the column has a one.
+We take the set of rows on which the column has a one and add row~$v$ itself.
+If the first member is~$v$, there is no earlier one.
+Otherwise the first member is precisely the row we want.
+
+In \cref{fig:sketch-common} the initial rows are~$X=\{a,b\}$ and we obtain the sets~$C,D,E$ for columns~$c,d,e$.
+For instance, column~$c$ has a one on rows~$a$ and~$e$, so we obtain~$C=\{a,c,e\}$.
+Reading from top to bottom would give us~$a$ from~$C$,~$b$ from~$D$ and~$c$ from~$E$.
+\input{figures/overview/common}
+
+We can define the sets in MSO, but how can we choose their first members?
+We are free to use any activation order, provided the same order works for all our answers.
+In our example,~$a$ and~$b$ must come first in~$C$ and~$D$, respectively.
+After reading these two rows we can already tell all three columns apart, so either member of~$E=\{c,e\}$ can come first.
+If we choose~$c$, however, all our later answers must still be compatible with~$c$ coming before~$e$.
+We first show how to make all these choices together.
+The argument works for a more general rule for reading the rows.
+
+\subsection{Feasible orders}
+
+Let~$B$ be a finite set and suppose that we have a rule~$P(b,S)$ that tells us whether we may take~$b\in B\setminus S$ next, after having taken the elements of~$S$.
+We assume that the rule is increasing in~$S$, that is, if we may take~$b$ after~$S$, then we may still take it after any set~$S'$ with~$S\subseteq S'\subseteq B\setminus\{b\}$.
+We call a linear order of~$B$ \emph{feasible} if every element may be taken after the set of its strict predecessors in this order.
+
+For an activation order, a row in~$X$ is always available.
+Before taking~$v\in V$ we need all of~$X$ and, for each other column~$w$, at least one row from the set
+\[
+  \{y\in B\setminus\{v,w\}:E(y,v)\ne E(y,w)\}.
+\]
+
+We can omit both~$v$ and~$w$ from this set, since we must already have told the two columns apart when we come to the first of them.
+Reading more rows never destroys a distinction, so the rule is increasing.
+If we want row~$a$ to come before row~$b$, we simply add the condition~$a\in S$ to the rule for taking~$b$.
+The rule is still increasing.
+
+We can test the existence of a feasible order in MSO whenever~$P$ is given by an MSO formula.
+Indeed, a feasible order exists if and only if
+\begin{equation}\label{eq:feasibility}
+     \text{for every proper subset~$S$ of~$B$ there is some~$b\in B\setminus S$
+     with~$P(b,S)$.}
+\end{equation}
+
+If this holds we can always take a next element until we have taken all of~$B$.
+Conversely, given a feasible order, take the first element outside~$S$.
+All its predecessors belong to~$S$, so by monotonicity we may take it after~$S$, even if~$S$ itself is not an initial segment.
+
+\subsection{Choosing first elements in a common order}
+
+We can formulate our problem in terms of orientations of hypergraphs.
+Let us view the given sets as the edges of a hypergraph on~$B$.
+To \emph{orient} this hypergraph we choose one vertex from each edge.
+For edges of bounded size such a choice can be defined in MSO on the incidence graph with the two sides marked, by a result of Courcelle~\cite[Theorem~2.3]{CXIV}, see Blumensath \mbox{\cite[Theorem~2.13]{BOrient}}.
+
+The following lemma has a consequence that may be of independent interest.
+For finite hypergraphs we can drop the bound on the size of the edges.
+More precisely, a single MSO formula with unary parameters on the incidence graph suffices to orient every finite hypergraph with nonempty edges.
+Indeed, each edge is represented by a vertex of the incidence graph, and we simply take the rule~$P(b,S)$ to hold for every~$b\in B\setminus S$.
+Every linear order is then feasible, and the lemma gives us an orientation in which all the choices agree with one such order.
+
+In our application we also have to respect the rule for reading the rows.
+We therefore require a single feasible order in which the vertex chosen from each edge comes first in that edge.
+
+\begin{lemma}\label{l:min}
+Let~$P$ be an increasing rule given by an MSO formula, and suppose that a feasible order on~$B$ exists.
+Let~$(F_i)_{i\in I}$ be a family of nonempty subsets of~$B$ with the indices in~$I$ represented by individual vertices or a fixed number of copies of vertices.
+Suppose that membership of~$b$ in~$F_i$ is given by an MSO formula with free variables~$i,b$.
+There is an MSO construction selecting one element of each~$F_i$ such that all the selected elements are first in their respective sets in one feasible order.
+\end{lemma}
+
+\begin{proof}
+Say that an element \emph{starts} a set if it comes first in it.
+We shall assign heights to the elements in such a way that in each set the element of greatest height has to come first.
+Of course, we cannot simply write down all these heights in MSO.
+We shall see that it suffices to mark some of the elements and some of the indices.
+
+\paragraph{Choosing the heights.}
+For the proof only, take a feasible order and give each element~$x$ a nonnegative integer height~$h(x)$.
+We impose just one condition.
+If~$h(x)>0$, then~$x$ must start some set~$F_i$ containing another element~$y$ with
+$h(y)\ge h(x)-1$.
+
+We can always give every element height zero.
+Moreover, by induction from the end of the order, the height of an element is at most the number of elements after it.
+Among all feasible orders and all choices of heights satisfying our condition, choose a pair for which the sum of the heights is as large as possible.
+
+Now the first element of each set has strictly greater height than every other element in it.
+Indeed, if~$x$ starts a set containing some other element of height at least~$h(x)$, we can increase~$h(x)$ by one.
+This very set witnesses the new height of~$x$, and increasing the height of~$x$ can only help the other elements meet our condition.
+
+\paragraph{Reading the choices from the marks.}
+Mark the elements of positive height.
+For each such element~$x$ choose one set~$U_x$ witnessing its height and mark its index.
+These indices are distinct, since a set has only one first element.
+If the indices use several copies of the input, we use one unary predicate for the indices in each copy.
+
+We now add one requirement to our rule for taking the next element.
+A marked element may start at most one marked set, and an unmarked element may start none.
+We count the sets by their indices.
+This is an increasing rule, since when we take~$x$ after~$S$, we start precisely the sets that contain~$x$ and are disjoint from~$S$.
+Our chosen order still works.
+\medskip
+
+\input{figures/overview/heights}
+
+In every order satisfying the new rule, each marked element~$x$ still starts~$U_x$.
+Indeed, suppose by induction that each earlier marked element has started its own set.
+None of them could also have started~$U_x$, and no unmarked element could have done so either.
+Thus~$x$ is the first member of~$U_x$.
+
+Consequently, the same heights still satisfy our condition and their sum is still maximum.
+It follows that in \emph{every} set~$F_i$, including the unmarked ones, the element of greatest height still comes first.
+To find it in MSO we test for each member whether we can require it to precede every other member of~$F_i$ and still have a feasible order, using~\cref{eq:feasibility}.
+Exactly one member passes.
+For arbitrary marks we can check in the same way that an order exists and that every set has a unique answer.
+\end{proof}
+
+To ask another round of questions, we keep the requirement that each answer precede every other member of its set.
+The rule is still increasing and at least one feasible order remains.
+After any fixed number of rounds we therefore have a common order witnessing all our answers.
+We never have to specify this order itself.
+
+\subsection{Two kinds of questions about a column}\label{sec:questions}
+
+Let us now return to our matrix.
+We will ask a bounded number of questions and keep the answers for each column~$v$ in numbered positions called \emph{registers}.
+Each round adds finitely many registers.
+A register contains a vertex or is empty.
+
+The questions use first-order formulas in the language of the matrix, with predicates for~$X,V$ and the binary relation~$E$.
+The activation order is not part of this language.
+Write~$\bm$ for the contents of a fixed list of registers from previous rounds.
+\begin{enumerate}
+\item For a formula~$\psi(y;\bm)$ ask for the first row satisfying it.
+For instance, given a row~$r$ we can ask for the first column with a one on~$r$.
+This column may come after~$v$, since the question uses only previous answers.
+\item For a formula~$\psi(y;v,\bm)$ ask for the first row \emph{before}~$v$ satisfying it.
+Here we may mention~$v$ itself.
+For instance, given a column~$w$ we can ask for the first earlier row on which it differs from~$v$.
+\end{enumerate}
+If there is no answer or a required register is empty, leave the new register empty.
+For questions of the second kind we add~$v$ to the answer set, as above.
+If~$v$ comes first, we leave the register empty but keep the requirement that~$v$ precede every other member of the set.
+Thus, whichever order we choose in a later round, there will still be no row before~$v$ satisfying the formula.
+
+We can use all the answers to ask further questions.
+Only the answers of the second kind will go into the list for~$v$, as illustrated in \cref{fig:sketch-answers}.
+\input{figures/overview/answers}
+
+We will also use first-order tests with yes or no answers about~$v$ and the vertices in the registers.
+We record the outcomes of these tests in the color of~$v$.
+For example, after finding a row we may ask whether column~$v$ has a one on this row.
+
+\paragraph{What a bounded search can do.}
+By a \emph{bounded search} we mean a fixed finite decision tree using these questions and tests.
+The tree may depend on the family of matrices.
+The answers to vertex questions go into registers, and we branch only on the outcome of a test or on whether a register is empty.
+We call the contents of nonempty registers \emph{known} vertices.
+A set is \emph{known} if we can define it by a first-order formula using only known vertices as parameters.
+We may choose the formula from a fixed finite list and record the choice in the color.
+In particular, we cannot use~$v$ as a parameter in such a definition unless we have already found it in a register.
+
+We can ask for a tuple satisfying a test with known parameters by asking questions of the first kind, one for each coordinate.
+Each time we require that the answer allow a completion.
+The same method lists a known set of bounded size by excluding the elements already found.
+
+By \cref{l:min,l:composition} we can run any bounded search in MSO for all columns at once.
+At each step we use a copy of the column set for each question, asking it only for the columns that have reached it.
+In each round we apply \cref{l:min} with all the requirements from the previous rounds still in place.
+After each round at least one feasible order remains, and \emph{every} remaining order gives exactly the answers we have obtained so far, including the empty answers.
+
+For the proof only, fix any such order after the last round.
+Record the branch taken, including all empty answers, in the color.
+With the order fixed, the color and the list of answers of the second kind determine the entire search without our having to know~$v$.
+Indeed, each question of the first kind asks for the first element of a set defined using only answers we have already recovered.
+In particular, two columns with the same color and list have the same known vertices in the same registers and the same known sets.

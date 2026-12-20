@@ -1,0 +1,29 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[paper]
+ \fill[ochre!7,rounded corners=9pt] (1.45,-1.37) rectangle (5.82,1.37);
+ \fill[teal!7,rounded corners=9pt] (8.18,-1.37) rectangle (12.55,1.37);
+ \fill[soft!76,rounded corners=9pt] (6.42,-1.37) rectangle (7.58,1.37);
+ \node at (0,1.76) {$X$};
+ \node at (7,1.76) {$S$};
+ \node at (14,1.76) {$Y$};
+ \node[fig text] at (3.6,1.76) {Vertices of~$V$ on the side of~$X$};
+ \node[fig text] at (10.4,1.76) {Vertices of~$V$ on the side of~$Y$};
+ \colorlet{fromY}{teal}
+ \colorlet{fromX}{ochre}
+ \foreach \i/\x/\y in {1/0/.8,2/0/-.8,3/2/.88,4/2.5/-.4,5/3.65/.54,6/4.15/-.85,7/5.15/.05,8/7/.87,9/7/-.87,10/8.83/.55,11/9.3/-.71,12/10.57/.22,13/11.73/.88,14/11.85/-.8,15/14/.8,16/14/-.8}
+    \coordinate (p\i) at (\x,\y);
+ \foreach \i/\j in {1/3,1/4,2/4,3/5,4/6,5/7,7/8,9/11,10/13,11/12,11/14,13/15,14/16,12/15}
+    \draw[slate!58,line width=.65pt] (p\i) -- (p\j);
+ \foreach \i/\j in {3/4,4/5,5/6,5/8,6/7,6/9,7/9}
+    \draw[fromY,line width=1.05pt,arrow,shorten >=3.6pt] (p\i) -- (p\j);
+ \foreach \i/\j in {10/8,11/10,12/10,13/12,14/12,14/13}
+    \draw[fromX,line width=1.05pt,arrow,shorten >=3.6pt] (p\i) -- (p\j);
+ \foreach \i in {1,...,16} \node[point] at (p\i) {};
+ \foreach \i in {8,9} \node[point,fill=ink,minimum size=7.1pt] at (p\i) {};
+ \node[fig text,text=fromY] at (3.64,-1.73) {Use the descriptions from $Y$};
+ \node[fig text,text=fromX] at (10.36,-1.73) {Use the descriptions from $X$};
+\end{tikzpicture}
+\caption{A separator in the graph~$J$ of the two families of descriptions. The arrows point from a vertex to the entries of the description that we use. On either side of~$S$ they stay on that side or end in~$S$. The remaining edges of~$J$ are drawn in gray.}
+\label{fig:separator}
+\end{figure}

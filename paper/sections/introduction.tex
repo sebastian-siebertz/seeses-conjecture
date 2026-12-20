@@ -1,0 +1,145 @@
+\section{Introduction}\label{sec:introduction}
+
+Suppose that we are given a class~$\cC$ of finite graphs and that we have an algorithm that, given a sentence of monadic second-order logic, decides whether the sentence holds in some graph from~$\cC$.
+A sentence holds in every graph in~$\cC$ precisely when its negation holds in none of them, so our assumption is equivalent to saying that the monadic second-order theory of~$\cC$ is decidable.
+What can we say about the structure of the graphs in~$\cC$?
+
+Let us first consider the class of all finite trees.
+Here we have such an algorithm by the classical result of Thatcher and Wright~\cite{TW} and Doner~\cite{Doner} on the connection between monadic second-order logic and tree automata.
+Now suppose that with every tree we associate a graph, where we use fixed formulas of monadic second-order logic to describe the vertices and the edges of the graph in the tree.
+Then we can still solve our problem: 
+we can translate the sentence about the graph into a sentence about the tree and apply our algorithm for trees.
+
+In 1991, Seese~\cite{Seese} asked whether, in a sense, this is the only way in which a class of graphs can have a decidable monadic second-order theory.
+More precisely, he asked whether in this case we can obtain all graphs in the class from trees by a fixed monadic second-order transduction.
+That is, in today's terminology, he conjectured that every class of graphs with a decidable monadic second-order theory has bounded \emph{cliquewidth}~\cite[Proposition~5.4]{CO}.
+
+Note that the converse fails for a very simple reason.
+Let~$I$ be an undecidable set of positive integers and consider the class consisting of the edgeless graphs with precisely~$n$ vertices for~$n\in I$.
+These graphs have cliquewidth one, yet even their first-order theory is undecidable, since we can ask for each~$n$ whether a graph has exactly~$n$ vertices.
+
+\subsection{Our result}
+
+To state our main result, let us quickly fix our setting. 
+We consider simple undirected graphs, and unless stated otherwise, all graphs are finite.
+Throughout the paper we understand all statements about graphs and other structures up to isomorphism, and we will not mention this again.
+By monadic second-order logic, or simply~MSO, we mean the extension of first-order logic in which we may also quantify over sets of vertices.
+The only relation that we have on the graph, apart from equality, is the adjacency relation.
+\pagebreak
+
+A \emph{clique expression} describes how to construct a graph from single labeled vertices.
+We may take the disjoint union of two labeled graphs, replace one label by another on all vertices that carry it, or add all edges between two distinct label classes.
+We represent the expression by a tree whose leaves introduce the vertices and whose internal nodes specify the operations.
+The \emph{cliquewidth} of a graph is the smallest number of labels needed in a clique expression that constructs the graph.
+
+We use the following simple form of MSO transductions.
+We may first color the vertices of the input graph with a fixed number of colors.
+A vertex may have several colors.
+For each color we use a unary predicate, also called a \emph{unary parameter}, that tells us which vertices have this color.
+We then use one MSO formula to select the vertices of the output graph and a second MSO formula to define the edges between them.
+We allow every coloring, and different colorings may give different output graphs.
+We say that a class~$\cC$ \emph{MSO-transduces} a class~$\cD$ if there is one such transduction that, applied to the graphs in~$\cC$, produces every graph in~$\cD$.
+The same transduction has to produce every graph in~$\cD$, although it may also produce graphs outside~$\cD$.
+At some point we will also use \emph{copying transductions} (see \cref{sec:transductions}), as they simplify some intermediate steps of the proof.
+We do not need them for the main theorem.
+
+We prove the following stronger form of Seese's conjecture.
+If a class has unbounded cliquewidth, we can use a single MSO transduction to obtain any finite graph by choosing a suitable input graph from the class and a suitable coloring of its vertices.
+
+\begin{theorem}\label{t:main}
+Every class of finite graphs of unbounded cliquewidth MSO-transduces the class of all finite graphs.
+\end{theorem}
+
+It is well known that a class of finite graphs from which we can obtain arbitrarily large square grids by an MSO transduction has an undecidable MSO theory~\cite[Theorems~5.6 and~7.54]{CE}, see also~\cite{DS}.
+Thus \cref{t:main} immediately gives the following answer to Seese's question.
+
+\begin{corollary}\label{c:seese}
+Every class of finite graphs with a decidable MSO theory has bounded cliquewidth.
+\end{corollary}
+
+Seese~\cite{Seese} also asked this question for classes that may contain countably infinite graphs, see \mbox{\cite[Conjecture~1]{CXV}}.
+As in the finite case, a class of countable graphs has bounded cliquewidth if and only if it can be obtained from a class of possibly infinite trees by a fixed MSO transduction~\cite[Proposition~2.4 and the discussion following it]{CXV}.
+We prove the following extension of \cref{t:main}.
+
+\begin{restatable}{theorem}{CountableGraphs}\label{t:countable}
+Let~$\cC$ be a class of finite or countably infinite graphs of unbounded cliquewidth.
+There is an MSO transduction whose outputs on~$\cC$ are exactly the finite graphs.
+In particular, every class of countable graphs with a decidable MSO theory has bounded cliquewidth.
+\end{restatable}
+
+\subsection{Earlier work on Seese's conjecture}
+
+In the same paper~\cite{Seese} in which Seese asked his question, he proved a closely related result.
+Suppose that, in addition to sets of vertices, we may also quantify over sets of edges.
+Seese showed that every class of graphs with a decidable theory in this logic has bounded \emph{treewidth}, which we may think of as the sparse counterpart of cliquewidth.
+His proof uses the excluded grid theorem of Robertson and Seymour~\cite{RSgrid}.
+Seese also settled the original conjecture for planar graphs.
+Here and below, by settling the conjecture for a class~$\cC$ we mean proving that every subclass of~$\cC$ with a decidable MSO theory has bounded cliquewidth.
+
+When we may quantify over sets of edges, Seese's proof in fact gives a stronger statement.
+From any class of finite graphs of unbounded treewidth we can obtain all finite graphs by a single transduction in this logic.
+We can mark the vertices and edges to be deleted and the edges to be contracted.
+We then look at the graph on the remaining vertices with just the edges to be contracted and mark one vertex to represent each component.
+We can thus obtain all minors and hence arbitrarily large square grids.
+From these grids we can then obtain all finite graphs in MSO.
+
+Courcelle~\cite[Theorem~4.1]{CXIV} showed how to express quantification over edge sets in MSO on uniformly sparse classes, that is, on classes of bounded degeneracy, extending his earlier work~\cite{CVI}.
+On these classes, decidability of the MSO theory therefore implies bounded treewidth.
+Courcelle also settled the conjecture for several classes of dense graphs.
+These include chordal graphs in which each vertex belongs to a bounded number of maximal cliques~\cite{CVIII}, the incidence graphs of convex hypergraphs~\cite{CConvex}, and line graphs, interval graphs and permutation graphs~\cite{CXV}.
+He also showed that it would suffice to prove the conjecture for bipartite graphs, or for split graphs~\cite{CXV}.
+His counting argument~\cite[Proposition~8.1]{CXV} shows why his method of encoding graphs in uniformly sparse graphs cannot cover all finite graphs.
+
+An equivalent formulation of \cref{t:main} asks whether every class of unbounded cliquewidth MSO-transduces arbitrarily large square grids.
+Dawar and Sankaran~\cite{DS} call this formulation of \cref{t:main} the \emph{strong Seese conjecture}, see also Gajarsk\'y, Pilipczuk and Toru\'nczyk \mbox{\cite[Conjecture~5]{GPT}}.
+Dawar and Sankaran reduced the strong conjecture to two cases, namely minimal hereditary classes of unbounded cliquewidth and antichains of unbounded cliquewidth in the induced subgraph order.
+They gave explicit interpretations of grids for a number of families, including bichain graphs, bipartite permutation graphs and the power graphs studied in~\cite[Section~5]{DS}.
+
+Courcelle and Oum~\cite[Theorem~5.6 and Corollary~7.5]{CO} proved the strong conjecture for counting MSO (CMSO).
+They gave a single transduction with copies that produces arbitrarily large grids on \emph{every} class of unbounded cliquewidth, using only one additional predicate to test whether a set has even cardinality.
+In our result we allow the transduction to depend on the class, which suffices to settle Seese's conjecture.
+Courcelle and Oum~\cite[Theorem~7.7]{CO} also settled the conjecture for classes on which we can define a linear order in MSO with unary parameters.
+Courcelle~\cite{Corder} and Blumensath and Courcelle~\cite{BCorder} studied which classes admit such an order.
+
+Courcelle and Oum gave two proofs of their result for CMSO, one using vertex-minors and the other using binary matroids.
+Both proofs rely on the grid theorem of Geelen, Gerards and Whittle~\cite{GGWgrid}.
+For classes of matroids representable over a fixed finite field, Hlin\v{e}n\'y and Seese~\cite{HS} used this grid theorem to deduce bounded branchwidth from decidability of the MSO theory in the language of matroids.
+For classes of binary matroids, bounded branchwidth is equivalent to bounded cliquewidth of their fundamental graphs~\cite{Oum,OS}.
+
+The grid theorem for vertex-minors of Geelen, Kwon, McCarty and Wollan~\cite{GKMW} gives a short alternative proof of the CMSO result of Courcelle and Oum.
+Indeed, every class of unbounded cliquewidth has unbounded rankwidth~\cite{OS} and hence contains every circle graph as a vertex-minor of some member.
+Now a single CMSO transduction gives us all vertex-minors of a graph~\cite[Theorem~6.5]{CO}, and from the class of all circle graphs we can obtain all finite graphs by a first-order transduction.
+
+For some classes one can even obtain subdivisions of arbitrarily large walls by a first-order transduction.
+Gajarsk\'y, Pilipczuk and Toru\'nczyk~\cite[Theorem~7.3]{GPT} proved this for classes of unbounded cliquewidth that are equivalent under first-order transductions to a class of bounded star chromatic number.
+This includes the case of structurally bounded expansion.
+With Braunfeld, Ne\v{s}et\v{r}il, and Ossona de Mendez, we proved the statement for weakly sparse classes of unbounded treewidth~\cite[Proposition~21.7 and Example~21.8]{BNOS}, where weak sparsity means that some fixed complete bipartite graph is excluded as a subgraph.
+
+Blumensath~\cite{BThesis,BInd,BPW} studied the connection between Seese's conjecture and the model-theoretic problem of coding pairs by single elements, as well as the related question for partition width.
+We use this idea in \cref{sec:cover}.
+
+\subsection{From graphs back to trees}
+
+Recall that a class of finite graphs has bounded cliquewidth if and only if we can obtain all its graphs from finite trees by a single MSO transduction~\cite[Proposition~5.4]{CO}.
+We recently showed that we can also go in the other direction~\cite[Theorem~1.1]{Siebertz}.
+Given a nonempty graph in such a class, we can construct in MSO a clique expression for that very graph.
+For each~$k$ a single transduction works for all nonempty graphs of cliquewidth at most~$k$, and the number of labels depends only on~$k$.
+
+This result completed a line of work on the bounded cliquewidth case of a question of Courcelle~\cite[p.~87, question~(3)]{Corder}.
+He asked when we can construct a hierarchical description of a graph by logical formulas in the graph itself.
+For bounded treewidth, Lapoire~\cite{Lapoire} announced such a construction, and
+Boja\'nczyk and Pilipczuk~\cite{BPt,BPopt} proved that we can construct a tree decomposition in MSO, even one of minimum width.
+Boja\'nczyk, Grohe and Pilipczuk~\cite{BGP} showed how to construct clique expressions for graphs of bounded \emph{linear} cliquewidth, where we can build the graph by adding one vertex at a time.
+
+Together with \cref{c:seese}, our result on the definability of clique expressions answers a further question of Courcelle~\cite[Question~9.4]{CXV}.
+If the MSO theory of our class is decidable, the construction above gives us a coding by trees in both directions, since we can also recover the graph from each of its clique expressions in MSO.
+As a consequence, the class of all clique expressions that the transduction produces from graphs in our class also has a decidable MSO theory.
+Indeed, we can translate sentences about these expressions back to sentences about the input graphs.
+We give the details in \cref{c:trees}.
+
+\paragraph{Further consequences.}
+
+\cref{t:main} also gives an answer to a question of Blumensath and Courcelle~\cite[Open Problem~9.3]{BC} for classes of finite graphs.
+Together with the recent work of Boja\'nczyk and Ohlmann~\cite{BO}, it implies that the usual MSO transduction order, allowing a fixed number of copies, is linear up to equivalence on these classes and that we obtain exactly the same order if we allow counting.
+We will discuss this consequence, as well as the connection with monadic dependence for MSO, in \cref{sec:conclusion}.
+\FloatBarrier

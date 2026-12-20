@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this formalization."
+title: "Seese's conjecture in Lean"
+type: software
+authors:
+  - family-names: Siebertz
+    given-names: Sebastian
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Graph classes with decidable MSO theory have bounded cliquewidth - Seese's conjecture is true"
+  authors:
+    - family-names: Siebertz
+      given-names: Sebastian
+  year: 2026
+  notes: Preprint

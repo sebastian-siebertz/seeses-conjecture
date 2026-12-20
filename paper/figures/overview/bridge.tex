@@ -1,0 +1,28 @@
+\begin{proofpanel}
+  \foreach \x/\title in {0/X,2.1/V,4.2/Y}
+    \node[sk head] at (\x,.98) {$\title$};
+  \fill[sk band] (.92,.59) rectangle (3.28,-1.98);
+  \foreach \y/\i in {0/1,-1.4/2}{
+    \foreach \x/\letter/\c/\lab in {0/x/ochre/x,4.2/y/teal/y,7.37/u/ochre/x,9.43/v/teal/y}
+      \node[sk vertex,draw=\c,fill=\c!9] (\letter\i) at (\x,\y) {$\lab_{\i}$};
+    \draw[blue,very thick] (u\i)--(v\i);}
+  \node[sk vertex] (a) at (1.4,0) {$a$};
+  \node[sk vertex] (b) at (2.8,0) {$b$};
+  \node[sk vertex] (c) at (2.1,-1.4) {$c$};
+  \draw[thick] (x1)--(a)--(b)--(y1) (x2)--(c)--(y2);
+  \node[sk label] at (2.1,-2.36) {No edges between~$X$ and~$Y$};
+  \draw[sk step] (4.92,-.7)--(6.65,-.7);
+  \node[sk label] at (5.785,.04) {Shorten\\the paths};
+  \node[sk head] at (8.4,.98) {Vertex-minor};
+  \node[sk label] at (8.4,-2.36) {Two new edges};
+  \begin{scope}[xshift=12.19cm,yshift=-.24cm]
+    \foreach \i/\j in {0/1,1/2}{
+      \node at (-.73,-.92*\i) {$x_{\j}$};
+      \node at (.70*\i,.66) {$y_{\j}$};}
+    \skbits{0}{0}{1,0}
+    \skbits{0}{-.92}{0,1}
+    \node[sk head] at (.09,1.22) {New cut};
+    \node[sk label] at (.09,-2.12) {Rank~$2$};
+  \end{scope}
+\panelcaption{bridge}{At~$a$ we reverse adjacency between its two neighbors~$x_1$ and~$b$, then delete~$a$. Repeating this at~$b$ joins~$x_1$ to~$y_1$. The same operation at~$c$ joins~$x_2$ to~$y_2$. The matrix between the two sides now has rank two.}
+\end{proofpanel}

@@ -1,0 +1,20 @@
+\newenvironment{proofpanel}{\par\nopagebreak[2]\vspace{8pt}\noindent
+  \begin{minipage}{\linewidth}\centering\captionsetup{type=figure}
+  \begin{tikzpicture}[paper,sketch]}{\end{minipage}\par\vspace{8pt}}
+\newcommand{\sketchcaption}[2]{\caption{#2}\label{#1}}
+\newenvironment{repeatfigure}{%
+  \renewcommand{\sketchcaption}[2]{%
+    \caption*{\textbf{\Cref{##1}} (repeated for convenience). ##2}}%
+}{}
+\newcommand{\panelcaption}[2]{\end{tikzpicture}\sketchcaption{fig:sketch-#1}{#2}}
+\tikzset{sketch/.style={line cap=round,line join=round},
+  sk vertex/.style={circle,draw=ink,minimum size=6.2mm,inner sep=.3pt,fill=white},
+  sk dot/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.4pt},
+  sk label/.style={font=\small\sffamily,text=slate,inner sep=1pt,align=center},
+  sk head/.style={fig title,inner sep=1pt},
+  sk step/.style={arrow,blue,line width=.9pt},
+  sk cell/.style={minimum width=6.4mm,minimum height=5.5mm,inner sep=0pt,rounded corners=1.5pt},
+  sk band/.style={rounded corners=4pt,fill=soft!49}}
+\newcommand{\skbits}[3]{\foreach \bit [count=\j from 0] in {#3}{
+  \ifnum\bit=1 \node[sk cell,fill=blue!13,text=blue] at ({#1+.7*\j},#2) {$1$};
+  \else\node[sk cell,fill=soft!39,text=slate] at ({#1+.7*\j},#2) {$0$};\fi}}

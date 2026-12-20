@@ -1,0 +1,12 @@
+\begin{proofpanel}
+  \node[sk label,anchor=east] at (-.55,0) {Read in this order};
+  \foreach \x/\v in {0/x,1/a,2/b,3/c,4/d}{
+    \node[sk vertex] (\v) at (1.27*\x,0) {$\v$};}
+  \draw[teal,arrow,line width=.9pt] (d.north) to[bend right=36] (a.north);
+  \draw[teal,arrow,line width=.9pt] (d.south) to[bend left=33] (c.south);
+  \node[sk vertex,fill=teal!12,draw=teal] at (d) {$d$};
+  \node[sk label] at (8.3,.55) {Color and list of~$d$};
+  \node[sk dot,fill=teal,draw=teal,minimum size=8pt] at (7.72,-.16) {};
+  \node at (8.66,-.16) {$(a,c)$};
+\panelcaption{earlier}{The color and the ordered pair~$(a,c)$ together identify column~$d$. Both arrows point to rows that we read before row~$d$.}
+\end{proofpanel}

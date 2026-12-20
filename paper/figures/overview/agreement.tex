@@ -1,0 +1,30 @@
+\begin{proofpanel}
+ \foreach \x/\title/\flag in {0/Where the targets differ/0,7.26/Where the comparison reverses/1}{
+   \begin{scope}[xshift=\x cm]
+     \node[sk head] at (3.63,1.08) {\title};
+     \foreach \n/\name in {1/a,2/b,3/c,4/w,5/d}{
+       \node at (1.35+1.00*\n,.44) {$\name$};}
+     \foreach \y/\row/\bits/\chosen in {0/r/{1,1,0,1,0}/1,1/t/{0,1,0,1,0}/0,2/v/{0,1,0,0,0}/0,3/s/{0,0,1,0,0}/1,4/p/{1,1,1,0,1}/2}{
+       \pgfmathsetmacro{\yy}{-.15-.55*\y}
+       \ifnum\chosen=\flag
+         \ifnum\flag=0 \def\shade{blue}\else\def\shade{teal}\fi
+         \fill[\shade!10,rounded corners=3pt] (.99,\yy-.25) rectangle (6.72,\yy+.25);
+       \else\def\shade{slate}\fi
+       \node[text=\shade] at (1.38,\yy) {$\row$};
+       \foreach \bit [count=\n] in \bits {
+         \node[text=\shade] at (1.35+1.00*\n,\yy) {$\bit$};}}
+     \ifnum\flag=0
+       \draw[blue,rounded corners=3pt] (4.04,-.43) rectangle (4.66,-1.56);
+       \draw[ochre,decorate,decoration={brace,amplitude=4pt}] (1.11,-2.62)--(1.11,-1.55);
+       \node[ochre] at (.6,-2.1) {$H$};
+       \draw[ochre,rounded corners=3pt] (6.04,-1.56) rectangle (6.66,-2.62);
+       \node[sk label] at (3.86,-3.02) {Column~$c$ is zero on~$R(b)$.};
+     \else
+       \foreach \pos in {-.15,-1.8}
+          \draw[teal,rounded corners=3pt] (3.04,\pos-.24) rectangle (3.66,\pos+.24);
+       \node[sk label] at (3.86,-3.02) {Column~$b$ takes both values on~$R(c)$.};
+     \fi
+   \end{scope}}
+ \draw[guide] (6.98,1.27)--(6.98,-3.22);
+\panelcaption{agree}{On the left,~$a,b$ differ on~$t,v$, where~$c$ is zero. On~$H=\{s,p\}$ they agree, and~$d$ gives their common entries. On the right,~$a,c$ differ on~$r,s$, where~$b$ takes both values. The first earlier row returned by both searches can be~$r$.}
+\end{proofpanel}

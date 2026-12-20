@@ -1,0 +1,83 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{microtype}
+\usepackage{enumitem,booktabs,placeins,needspace}
+\usepackage[all,defaultlines=3]{nowidow}
+\usepackage{xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds,fit,matrix,shapes.geometric,decorations.pathreplacing,patterns}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{aliascnt}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\crefformat{equation}{#2\textup{(#1)}#3}
+\definecolor{ink}{HTML}{182F47}
+\definecolor{slate}{HTML}{46596D}
+\definecolor{blue}{HTML}{245886}
+\definecolor{teal}{HTML}{006862}
+\definecolor{ochre}{HTML}{AE4916}
+\definecolor{soft}{HTML}{DDE5E9}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=blue,citecolor=teal,bookmarksopen=true,bookmarksopenlevel=1}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\color{slate}\thepage}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,justification=justified,singlelinecheck=false,skip=7pt}
+\setlist{leftmargin=*,topsep=.45em,itemsep=.25em,parsep=.1em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\emergencystretch=1.2em
+\binoppenalty=10000
+\relpenalty=10000
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.76}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.77}
+\setlength{\textfloatsep}{16pt plus 3pt minus 4pt}
+\setlength{\intextsep}{14pt plus 2pt minus 3pt}
+\setcounter{tocdepth}{2}
+\newtheorem{theorem}{Theorem}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\theoremstyle{definition}
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\usepackage{thm-restate}
+\AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cC}{\mathscr C}
+\newcommand{\cD}{\mathscr D}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\bm}{\bar m}
+\newcommand{\MSO}{\mathsf{MSO}}
+\newcommand{\bb}{\bar b}
+\tikzset{paper/.style={x=1cm,y=1cm,font=\small,line width=.65pt,draw=ink,text=ink},
+  vertex/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=4.8pt},
+  dark vertex/.style={vertex,fill=ink},
+  point/.style={vertex,minimum size=5.5pt},
+  arrow/.style={-{Stealth[length=2mm,width=1.45mm]}},
+  guide/.style={draw=slate!43,line width=.5pt},
+  fig text/.style={font=\small\sffamily,align=center,inner sep=2pt},
+  fig title/.style={font=\small\sffamily\bfseries,align=center,text=ink,inner sep=2pt}}
+

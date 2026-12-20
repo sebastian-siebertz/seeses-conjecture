@@ -1,0 +1,11 @@
+\begin{proofpanel}
+  \foreach \y/\side/\part/\col/\marks in {.43/P/X/ochre/{1,2,4},-.43/Q/Y/teal/{3,5,6}}{
+    \fill[sk band] (-.45,\y-.34) rectangle (9.17,\y+.34);
+    \node at (0,\y) {$\side$};
+    \foreach \i in {1,...,6}\node[sk dot] at (1.42*\i,\y) {};
+    \foreach \i in \marks \node[sk dot,fill=\col,draw=\col,minimum size=7.6pt] at (1.42*\i,\y) {};
+    \node[sk label,anchor=west,text=\col] at (9.56,\y) {Marked set~$\part$};}
+  \draw[slate,densely dashed,thick,rounded corners=3pt] (6.39,.97)--(6.39,0)--(2.13,0)--(2.13,-.97);
+  \node[sk head] at (6,1.37) {Every cut separating~$X$ from~$Y$ has rank at least~$3$};
+\panelcaption{sides}{We mark three vertices of~$P$ and three of~$Q$. As the dashed cut shows, each side of a cut separating~$X$ from~$Y$ can contain vertices of both~$P$ and~$Q$. Every such cut has at least three vertices of~$W$ on each side. Since~$W$ is well-linked, every such cut has rank at least three.}
+\end{proofpanel}

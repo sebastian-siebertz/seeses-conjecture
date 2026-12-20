@@ -1,0 +1,347 @@
+\section{The main ideas of the proof}\label{sec:overview}
+\input{figures/overview/style}
+
+We now sketch the main ideas of the proof of \cref{t:main}.
+Let~$\cC$ be a class of finite graphs of unbounded cliquewidth.
+We want to show that a single MSO transduction can produce all finite graphs from~$\cC$.
+
+In the first part of the proof we use an MSO transduction to select certain submatrices of full column rank of the adjacency matrix of a graph in~$\cC$.
+These matrices have a further property concerning the order in which we can read their rows.
+If we can obtain all finite graphs from these matrices by a first-order transduction, we are done, as an MSO transduction followed by a first-order transduction is again an MSO transduction.
+Otherwise, our aim is to define each column in MSO using a color and a bounded number of rows as parameters.
+We show that if we can choose these rows in a way that we will make precise below, then we can construct arbitrarily large grids in MSO.
+In the second part of the proof we use ideas from learning theory and model theory to show how to make these choices in MSO for all columns at once.
+
+\subsection{From grids to arbitrary graphs}
+
+A square grid gives us a convenient way of writing down an arbitrary graph.
+We write its adjacency matrix into the grid by marking the positions that contain a one, as in \cref{fig:diagonal}.
+We use the vertices on the diagonal as the vertices of our graph.
+To decide whether two of them are adjacent we only have to look at the position where the row of the first vertex meets the column of the second.
+We can distinguish the two directions of the grid by marking the row and column numbers modulo three.
+We can thus recover the graph from the grid in MSO using only a fixed number of colors.
+It therefore suffices to obtain arbitrarily large square grids by a single MSO transduction~\cite[proof of Lemma~6.7]{BC}.
+\medskip
+
+\input{figures/diagonal}
+\medskip
+
+In Seese's proof for the logic with edge set quantification, the grid comes from the excluded grid theorem of Robertson and Seymour~\cite{RSgrid}.
+If the treewidth of the graphs in a class is unbounded, then we can find arbitrarily large square grids as minors of graphs in the class.
+Once we can mark sets of edges, we can describe a minor in a very simple way.
+We mark the vertices that we want to use, the edges that we want to contract and the edges that we want to keep between the contracted parts.
+We then choose one vertex in each part to represent the corresponding vertex of the minor.
+Two vertices belong to the same part if we can get from one to the other along edges marked for contraction.
+We can express this in MSO by asking that every set containing the first vertex and closed under these edges also contain the second.
+
+The difficulty in adapting this proof is that the variant of MSO used in Seese's conjecture does not allow us to quantify over sets of edges.
+For example, every finite graph is a subgraph of a sufficiently large complete graph.
+We have no way of marking just the edges that we want to use, and indeed the class of all complete graphs has a decidable MSO theory.
+We can, however, mark any set of vertices and thus select any induced subgraph we like.
+We will see that, since the graphs in~$\cC$ have unbounded cliquewidth, we can find induced subgraphs whose adjacency patterns are sufficiently complex to allow us to construct arbitrarily large square grids in MSO.
+
+To make precise what we mean by a complex adjacency pattern, let us change our point of view and look at matrices.
+Given two sets of vertices, we take the rows of the adjacency matrix indexed by the first set and the columns indexed by the second.
+This allows us to use tools from linear algebra.
+For instance, we will use the ranks of such submatrices to measure how well two sets of vertices are connected.
+
+To represent the submatrix in MSO, we simply take the subgraph induced by the union of the two sets and give each set its own color.
+A vertex in both sets has both colors.
+We can then read off every entry of the matrix directly from the adjacency relation.
+When we draw the matrix, we also choose an order for the rows and an order for the columns.
+Note, however, the important point that these orders are not part of the structure and are therefore unavailable to our MSO formulas.
+
+\subsection{Building a grid from three matchings}
+
+Let us start with a graph of very large cliquewidth and choose two large sets of vertices that are well connected to each other.
+A \emph{cut} is a partition of the vertex set into two sets, which we call the \emph{sides} of the cut.
+We take the rows of the adjacency matrix indexed by the vertices on one side and the columns indexed by the vertices on the other.
+We call the rank of this submatrix over the two-element field the \emph{cut-rank}, see \cref{fig:sketch-cut}.
+We call a set~$W$ of vertices \emph{well-linked} if, for every cut, the cut-rank is at least the number of vertices of~$W$ on the side containing fewer of them.
+It follows from results of Oum and Seymour \mbox{\cite[Theorems~5.1 and~5.2 and Proposition~6.3]{OS}} that a class of graphs has bounded cliquewidth if and only if there is a uniform bound on the size of its well-linked sets.
+\medskip
+
+\input{figures/overview/cut}
+
+We can therefore choose an arbitrarily large well-linked set~$W$ and split it into two large sets~$P$ and~$Q$. 
+Whenever we now choose sets~$X\subseteq P$ and~$Y\subseteq Q$ of the same size~$k$, every cut separating~$X$ from~$Y$ has rank at least~$k$.
+In our MSO formulas we will mark~$X$ and~$Y$ with two set parameters.
+
+\input{figures/overview/sides}
+
+\paragraph{A copy and two shifts.}
+We would like to use a subset of~$P$ as the vertex set of a large square grid and define the horizontal and vertical edges in MSO.
+So far, however, we only know how well the two sides~$P$ and~$Q$ are connected.
+Suppose for a moment that we could define any prescribed matching between subsets of~$P$ and~$Q$ by a suitable choice of the set parameters of a fixed MSO formula.
+With the first matching we pair each chosen vertex in~$P$ with a vertex in~$Q$ that we think of as its copy.
+With the second matching we pair each grid vertex with the copy of its right neighbor, whenever it has one.
+To move one step to the right, we could then follow the second matching from~$P$ to~$Q$ and the first matching back to~$P$.
+A third matching would give us a step down in the same way, as illustrated in \cref{fig:matchings}.
+\medskip
+
+\input{figures/matchings}
+\FloatBarrier
+
+In fact, we do not need to be able to define any prescribed matching, but only the three matchings we have just described.
+If we list the grid vertices in~$P$ and their copies in~$Q$ row by row, all three matchings preserve these orders.
+Indeed, if we leave out the unmatched vertices on each side, we always pair the first vertex of one list with the first of the other, the second with the second, and so on.
+
+Of course, the MSO formula has no access to either order.
+More precisely, our formula defining the matchings has the form~$\varphi(x,y,Z_1,\ldots,Z_m)$.
+The formula and the number~$m$ of set parameters may depend on the class~$\cC$, but they are fixed once and for all, independently of the graph and the size of the grid.
+For each of the three matchings~$M$ we choose the sets~$Z_1,\ldots,Z_m$ separately so that for all vertices~$x$ and~$y$ of~$G$ we have
+\[
+    G\models\varphi(x,y,Z_1,\ldots,Z_m)\quad\Longleftrightarrow\quad (x,y)\in M.
+\]
+Here we include among the parameters two sets that mark the endpoints of~$M$ on the two sides, so that we can exclude all other pairs.
+\medskip 
+
+\input{figures/overview/parameters}
+
+To obtain these three matchings, it suffices to show the following.
+Whenever we are given two sufficiently large sets~$X\subseteq P$ and~$Y\subseteq Q$, we can choose the parameters of~$\varphi$ so that it defines \emph{some} large matching between~$X$ and~$Y$.
+We need no control over which vertices are matched or how they are paired, and we may choose the parameters anew for each pair of sets.
+
+That this condition suffices follows by a standard application of Ramsey's theorem~\cite{Ramsey} and the Erd\H os-Szekeres theorem~\cite{ES}.
+We give the details in the proof of \cref{l:ramsey}.
+
+\subsection{Finding a matching with the help of a third set}
+
+Let us now fix two sufficiently large sets~$X\subseteq P$ and~$Y\subseteq Q$.
+Our aim is to define a large matching between~$X$ and~$Y$ in MSO.
+We may assume that the two sets have the same size~$k$, since we can always discard vertices from the larger set.
+
+Let us first look at the adjacency matrix between~$X$ and~$Y$.
+If it has sufficiently many distinct rows, then by a theorem of Ding et al.~\cite{DOOV} we can find a large matching, a co-matching or a ladder between~$X$ and~$Y$.
+In the first case we already have our matching, and in the second we obtain one by exchanging zeros and ones.
+Let us see that it is also easy to get a matching in the third case.
+
+A \emph{ladder}, also called a \emph{semi-induced half-graph}, of size~$h$ consists of vertices~$a_1,\ldots,a_h$ in~$X$ and~$b_1,\ldots,b_h$ in~$Y$ such that~$a_i$ is adjacent to~$b_j$ precisely when~$i\le j$.
+We allow arbitrary edges among the vertices~$a_1,\ldots,a_h$ and likewise among the vertices~$b_1,\ldots,b_h$.
+We would like to match each~$a_i$ with~$b_i$.
+Once we mark the two sides of the ladder, we can easily recover the order on each side from the edges between them.
+In model theory, ladders are a familiar way of representing linear orders in graphs.
+The existence of arbitrarily large ladders is an instance of what Shelah calls the \emph{order property}, see~\cite[Chapter~II, Section~2]{ShelahCT}.
+\input{figures/ladder}
+\medskip
+
+As we see in \cref{fig:ladder}, the neighborhoods on the opposite side decrease strictly under inclusion as we go from~$a_1$ to~$a_h$ and increase strictly as we go from~$b_1$ to~$b_h$.
+To find the partner of~$a_i$, we simply take the first of its neighbors in the second order.
+Since these neighbors are precisely~$b_i,\ldots,b_h$, this gives us~$b_i$.
+\medskip
+
+\input{figures/overview/diagonals}
+
+\paragraph{Joining the two sides in a vertex-minor.}
+
+The difficult case therefore arises when the adjacency matrix between~$X$ and~$Y$ has too few distinct rows.
+In particular, there may be no edges at all between~$X$ and~$Y$, in which case every row is zero.
+Think, for example, of the two ends of a long path.
+On a shortest path we can join the two neighbors of an internal vertex by reversing adjacency between them and then deleting the vertex.
+Repeating this operation eventually joins the two ends.
+\medskip 
+
+\input{figures/overview/bridge}
+
+More generally, we may reverse adjacency between every two distinct neighbors of a vertex.
+This operation is called \emph{local complementation}.
+By applying local complementations and deleting vertices we obtain a \emph{vertex-minor} of our graph.
+Oum's linking theorem~\cite[Theorem~6.1]{Oum} tells us that if every cut separating~$X$ from~$Y$ has rank at least~$k$, we can obtain a vertex-minor on~$X\cup Y$ in which the matrix between~$X$ and~$Y$ has rank~$k$.
+It then has~$k$ distinct rows and gives us the large matching we want by \cref{l:matrix}.
+
+\paragraph{Where we need an order.}
+
+By Courcelle and Oum~\cite[Theorem~6.5]{CO} we can obtain every vertex-minor by a fixed transduction if we can test whether a set has even cardinality.
+On a linearly ordered graph we can do this in MSO.
+For a nonempty set we simply alternate two colors along the order and check whether the first and last vertices have different colors.
+
+As we mentioned in the introduction, on some classes of graphs we can define a linear order in MSO.
+In general, however, we cannot hope to order the whole graph in this way.
+Fortunately, we need to order only a part of our graph.
+Keep a minimal set~$V$ of additional vertices so that in the graph induced by~$X\cup V\cup Y$ all cuts separating~$X$ from~$Y$ still have rank at least~$k$.
+In \cref{fig:sketch-bridge} we would keep the three internal vertices of the paths.
+
+We can even choose~$P$ and~$Q$ so that either every vertex of~$P$ is adjacent to every vertex of~$Q$ or there are no edges between~$P$ and~$Q$.
+By Ramsey's theorem we can first take a large clique or independent set in~$W$ and split this set into~$P$ and~$Q$ before choosing~$X$ and~$Y$.
+Every subset of~$W$ is still well-linked.
+
+Now an order on~$V$ alone will do, since it induces orders on~$X$ and~$Y$ as follows.
+The matrix between~$X$ and~$V\cup Y$ has rank~$k$, so its~$k$ rows are all different.
+Since they agree on~$Y$, any two of them differ somewhere on~$V$.
+We can therefore put them in lexicographic order by looking at the first vertex of~$V$ on which they differ.
+The same argument orders~$Y$.
+In \cref{l:minor} we use the resulting order on the induced graph to obtain the desired vertex-minor.
+\medskip 
+
+\input{figures/overview/terminal-orders}
+
+\subsection{Finding disjoint paths or ordering the third set}
+
+It therefore remains to see how we can order~$V$ in MSO.
+To get an idea of how we might do this, let us again consider a shortest path from a vertex~$x$ to a vertex~$y$.
+Starting at~$x$ we can recognize the first internal vertex, since it is the only one adjacent to~$x$.
+This allows us to recognize the second internal vertex and so on.
+In this way we obtain a linear order on the internal vertices of the path.
+We could of course also start at~$y$ and go in the opposite direction.
+\cref{fig:path} shows how we can do this in the matrix.
+For instance, row~$x$ has its only one at~$a$, and if we add this row to row~$b$, we obtain a row whose only one is at~$c$.
+\medskip
+
+\input{figures/overview/path}
+\FloatBarrier
+
+It turns out that the minimality of~$V$ gives us a very similar property.
+Suppose we read the rows of~$X$ first and look only at the columns of~$V$.
+Whenever the rows we have already read distinguish a column~$v$ from all other columns of~$V$, we allow ourselves to read row~$v$.
+In this way we can read all rows of~$V$.
+\medskip 
+
+\input{figures/overview/read}
+
+To see why, consider a cut of rank exactly~$k$ separating~$X$ from~$Y$.
+Among such cuts choose one whose side containing~$X$ still contains an unread vertex but is as small as possible.
+In \cref{l:two} we show that this side contains just one unread vertex~$v$ and that deleting it drops the rank to~$k-1$.
+When we put~$v$ back on the other side, its column brings the rank back to~$k$.
+So on the rows already read, this column differs from every other unread column.
+We already distinguished it from each previously read column when we read that column.
+We can therefore read row~$v$ next.
+We can equally well start at~$Y$ and read toward~$X$.
+
+Whether we start at~$X$ or at~$Y$, the order in which we read the rows of~$V$ need not be unique.
+For example, in \cref{fig:sketch-bridge} the entries of columns~$a,b,c$ on the two rows of~$X$ are~$(1,0)$, $(0,0)$ and~$(0,1)$, respectively.
+Thus we can already tell all three columns apart and may read the rows of~$V$ in any order.
+In general, knowing that such an order exists does not tell us how to define one in MSO.
+
+\paragraph{Identifying a column by a color and a few earlier rows.}
+
+We call an order in which we can read all the rows according to the rule above an \emph{activation order}.
+Consider the matrices with columns~$V$ and rows~$X\cup V$ or~$Y\cup V$ that we obtain in this way as we vary the graph and the sets~$X,Y,V$.
+We can obtain every matrix in this family by an MSO transduction from~$\cC$ simply by marking the initial rows and the set~$V$ and reading the entries from the adjacency relation.
+
+We call a class of structures (in particular, a family of matrices viewed as structures) \emph{monadically dependent} if no first-order transduction produces all finite graphs from this class.
+If our family of matrices is monadically independent, we can compose the two transductions and we are done.
+Otherwise, we can apply \cref{t:activation}, which we prove in the second part of the paper.
+The theorem states that we can assign to each column~$v$ a color and a short list of rows so that no two columns have both the same color and the same list.
+The number of colors and the length of the lists are bounded independently of the size of the graph.
+We can choose the colors and lists in MSO without being given an activation order, and there is an activation order that works for all the lists at once, in the sense that for every column~$v$ the rows in its list come before row~$v$.
+
+\input{figures/overview/earlier}
+
+The theorem applies to every monadically dependent family of finite matrices that admit activation orders.
+It may therefore be of independent interest.
+
+\paragraph{The idea behind \cref{t:activation}.}
+
+The proof of \cref{t:activation} is inspired by learning theory and model theory.
+Think of each column as a concept that we would like to learn by looking at a few rows.
+Suppose that from the color and the list for~$v$ we could predict the entry of column~$v$ correctly on every row before~$v$.
+This would suffice to tell the columns apart, since any two columns differ on a row that comes before both.
+
+If our matrices excluded a ladder of some fixed size, a theorem of Shelah would give us a bound on the \emph{Littlestone dimension} of the columns~\cite[Theorem~7]{DStable}.
+We could then use Littlestone's prediction rule~\cite{Littlestone} and ask for the first earlier row on which we make a mistake.
+We would record this row and the correct entry, keep only the columns with that entry and start again.
+Each mistake lowers the dimension, so after a bounded number of steps we would predict all earlier entries correctly, as in the proof of Chase, Freitag and Reyzin \mbox{\cite[Theorem~4.4]{CFR}}.
+
+In general our matrices may contain arbitrarily large ladders.
+We will see that even then we can tell the columns apart by asking a bounded number of questions about each column~$v$.
+Each time we specify a set of rows by giving a property that these rows must have.
+When we ask for the \emph{first} row in this set, we have no particular activation order in mind.
+Indeed, different activation orders may give us different first rows.
+In \cref{l:min} we show that we can choose unary parameters so that our MSO formulas select exactly one row from each nonempty set we ask about.
+We can make these choices in such a way that there is a single activation order in which every selected row comes first in its set.
+To see how a bounded number of questions can suffice to tell the columns apart, we use an idea from learning theory.
+In an \emph{eluder sequence} each new example rules out at least one candidate that agreed with all the previous examples~\cite[Definition~8]{Hanneke}.
+In \cref{sec:finite} we combine this idea with an argument of Dreier, M\"ahlmann and Toru\'nczyk~\cite[proof of Lemma~5.6]{DMT26} to find a row on which two columns differ.
+
+\paragraph{Using the lists to select edges.}
+
+We choose the colors and lists twice, once from either end, so that each vertex of~$V$ now has two lists.
+Draw an arc from each vertex of~$V$ to each vertex in either of its lists.
+If each list has length at most~$\ell$, then each vertex has outdegree at most~$2\ell$, although it may occur in arbitrarily many other lists.
+We now forget the directions of the arcs and obtain an undirected graph on~$X\cup V\cup Y$.
+Importantly, we still have the MSO formulas that define the entries of the two lists.
+
+For instance, one of these formulas tells us whether~$w$ is the second entry in the first list of~$v$.
+To select some of the edges given by this position, we simply mark the vertices~$v$ at which we want to use this entry.
+We use a separate set of vertices for each position in each list.
+Since every edge occurs in at least one of the lists of its endpoints, these~$2\ell$ sets suffice to select any set of edges we want.
+We can thus work in this new graph as if we could quantify over sets of edges.
+Indeed, for each edge set we simply quantify over~$2\ell$ sets of vertices in the original graph.
+This is precisely what we were missing when we tried to follow Seese's proof.
+\medskip 
+
+\input{figures/overview/mark}
+
+\paragraph{Paths or a small separator.}
+
+We can now use this new graph to obtain a large matching between~$X$ and~$Y$ in MSO in one of two ways.
+If there are many vertex-disjoint paths from~$X$ to~$Y$, we simply mark their edges and pair the two ends of each path.
+Otherwise, we find a small separator between~$X$ and~$Y$ and use it to order~$V$ in MSO.
+We can then order the whole induced graph and obtain the desired matching from a vertex-minor.
+
+\input{figures/paths-or-separator}
+
+Here we have to take a little care, since the formula that orders~$V$ depends on how many vertices we allow in the separator.
+If for every~$h$ the path formula gives us a matching of size~$h$ between any two sufficiently large subsets of~$P$ and~$Q$, we obtain all finite graphs as explained above.
+Otherwise, there is a fixed~$h$ and there are arbitrarily large pairs of subsets~$P_0\subseteq P$ and~$Q_0\subseteq Q$ between which the formula cannot give us a matching of size~$h$.
+For any further choice of~$X\subseteq P_0$ and~$Y\subseteq Q_0$ of equal size, the graph formed by the lists must then have fewer than~$h$ disjoint paths from~$X$ to~$Y$.
+Indeed, their endpoints would give us such a matching between~$P_0$ and~$Q_0$.
+By Menger's theorem, we can therefore separate~$X$ from~$Y$ by a set~$S$ of fewer than~$h$ vertices.
+We can order the vertices of~$S$ simply by giving each of them its own color.
+
+Now comes the reason for reading the matrix from both ends.
+On the side of~$X$ we use the lists obtained by starting at~$Y$.
+None of these lists can use a vertex of~$Y$ outside~$S$, since there are no edges across the separation.
+Hence on this side all lists use only vertices of the same side and vertices of~$S$.
+We have the same situation on the other side if we interchange the roles of~$X$ and~$Y$.
+\input{figures/overview/opposite}
+
+We can use this to extend the order on~$S$ to an order on the vertices of~$V$ on each side as follows.
+We first choose a depth-first spanning forest of the graph given by the lists on that side.
+Since we can select arbitrary sets of edges in this graph, we can mark the edges of the forest and use one more color to mark its roots.
+We can then check in MSO that we have a spanning forest and that the two ends of every edge of the graph are comparable in the ancestor order.
+It remains to see how we can order the children of each vertex in the forest.
+For this, consider an activation order in which the entries in each list on this side come before the vertex they describe.
+In each subtree, the first vertex in this activation order can have no entry from the subtree in its list.
+By the depth-first search property, its list can therefore use only vertices of~$S$ and ancestors of the root of the subtree.
+These vertices are already ordered.
+To order the children of a vertex, we look in each of their subtrees for the least pair of a color and a list that uses only these already ordered vertices.
+Since each pair identifies a unique vertex, different subtrees give us different pairs.
+We order the roots of the forest in the same way, using only the given order on~$S$.
+For each tree we take the least pair among the vertices of the tree whose lists use only vertices of~$S$.
+Notice that we do not need every component of the auxiliary graph on this side to have an edge to~$S$.
+Indeed, if a component has no such edge, its first vertex in the activation order must have an empty list, since every entry would have to be an earlier vertex in the same component.
+As all vertices with an empty list on this side have different colors, we can order these components by the least color of a vertex with an empty list in each of them.
+In particular, there are at most as many such components as there are colors.
+We now visit each vertex before its descendants and visit the subtrees of its children one after the other in the order we have just defined.
+This gives us an MSO-definable linear order on each side.
+We first take the vertices of~$S\cap V$ in their given order and then the two sides in turn.
+\medskip 
+
+\input{figures/overview/order}
+
+With this order on~$V$ we can now order the whole induced graph and obtain the desired vertex-minor in MSO.
+In this vertex-minor the matrix between~$X$ and~$Y$ has full rank, so all its rows are distinct.
+If we chose~$X$ and~$Y$ large enough, we can therefore find a large matching, a co-matching or a ladder and, as explained above, define a large matching in all three cases.
+Since the bound on the size of the separator is fixed, the same MSO formula works for every size of matching we want.
+
+\paragraph{Summing up.}
+Let us summarize the main steps of the proof.
+Large cliquewidth gives us a large well-linked set, which we divide into~$P$ and~$Q$.
+We want to define a large matching between any two sufficiently large subsets~$X\subseteq P$ and~$Y\subseteq Q$ of equal size.
+Ramsey's theorem and the Erd\H os-Szekeres theorem then give us the three matchings we need for a grid.
+
+We take~$P$ and~$Q$ so that all entries between them are the same, and keep a minimal set~$V$ of additional vertices that preserve the lower bound on the ranks of the cuts separating~$X$ from~$Y$.
+If the family of matrices that we read from the two ends already gives us all finite graphs by a first-order transduction, we are done.
+Otherwise, the family is monadically dependent and we can apply \cref{t:activation} from each end.
+Each time we obtain for every vertex of~$V$ a color and a list of earlier rows that together uniquely identify the vertex.
+
+In the graph formed by the lists we can pair the ends of disjoint paths from~$X$ to~$Y$.
+Either this gives us all the matchings we need, or we can pass to large subsets on which we always have a small separator.
+We then use the separator to order~$V$, extend the order to~$X$ and~$Y$ and obtain a matching from a vertex-minor on~$X\cup Y$.
+In both cases the matchings give us arbitrarily large grids and hence all finite graphs by a single MSO transduction.
+\medskip
+
+\input{figures/overview/map}
+
+\input{sections/overview-guide}

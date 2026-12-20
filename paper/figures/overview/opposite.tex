@@ -1,0 +1,17 @@
+\begin{proofpanel}
+  \fill[sk band] (5.4,-1.75) rectangle (6.54,1.03);
+  \foreach \x/\name/\col in {0/X/ochre,1/a/ochre,2/b/ochre,3/s/blue,4/c/teal,5/d/teal,6/Y/teal}{
+    \node[sk vertex,fill=\col!9,draw=\col] (n\x) at (1.99*\x,0) {$\name$};}
+  \foreach \i/\j in {0/1,5/6}\draw[guide,dashed] (n\i)--(n\j);
+  \foreach \i/\j in {1/2,2/3}\draw[teal,line width=1.1pt,arrow] (n\i)--(n\j);
+  \foreach \i/\j in {5/4,4/3}\draw[ochre,line width=1.1pt,arrow] (n\i)--(n\j);
+  \node[sk head] at (5.97,.74) {$S$};
+  \node[sk head,text=teal] at (2.59,.78) {Use the lists from~$Y$};
+  \node[sk head,text=ochre] at (9.35,.78) {Use the lists from~$X$};
+  \foreach \x/\v in {1/b,2/s,4/s,5/c}{
+    \draw[guide] (1.99*\x,-.4)--(1.99*\x,-.91);
+    \node at (1.99*\x,-1.26) {$(\v)$};}
+  \node[sk label] at (0,-1.26) {List};
+  \node[sk label] at (5.97,-2.18) {Following either chain of entries leads to the separator.};
+\panelcaption{opposite}{The list of~$a$ points to~$b$, whose list points to~$s$. On the other side we reach the same separator vertex by following the lists of~$d$ and~$c$.}
+\end{proofpanel}

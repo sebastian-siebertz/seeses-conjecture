@@ -1,0 +1,168 @@
+\section{Describing a column by earlier rows}\label{sec:descriptions}
+
+In order to apply \cref{l:matrix} we would like to define a matrix of large rank between two given vertex sets.
+As we saw in the sketch, Oum's linking theorem~\cite[Theorem~6.1]{Oum} gives us such a matrix in a vertex-minor.
+To obtain it in MSO it suffices to order the additional vertices we use to connect the two sets.
+We will first see how to recognize these vertices one at a time and then how to put them in order.
+
+\subsection{Activation orders and descriptions of columns}
+
+Let~$X$ and~$V$ be disjoint sets of vertices, and let~$E$ be a zero-one matrix with row set~$B=X\cup V$ and column set~$V$.
+Thus every column also occurs as a row, and we have some additional rows in~$X$.
+We write~$E(y,v)$ for the entry in row~$y$ and column~$v$.
+
+Imagine that we are allowed to read the rows of~$E$ according to the following rule.
+We start by reading all rows in~$X$ in any order.
+Suppose that we have already read the rows in a set~$S$.
+We may read row~$v$ only when the entries we have already seen distinguish column~$v$ from all other columns.
+More precisely, we may read this row if for every column~$w\ne v$ there is some row~$y\in S$ with~$E(y,v)\ne E(y,w)$.
+We refer to an order in which we can read all rows according to this rule as an \emph{activation order}.
+
+\cref{fig:activation} gives a small example.
+From the first two rows we can tell column~$a$ apart from the other three columns.
+We may therefore read row~$a$, which in turn allows us to read row~$b$.
+At this point both~$c$ and~$d$ are available.
+Notice that different rows are needed to distinguish~$d$ from its three rivals.
+
+\input{figures/activation}
+
+There is an important difference between the order in this example and an order given as part of the input.
+All we shall know about our matrices is that an activation order exists.
+Even if we know exactly which rule to apply, there may be many vertices available at the same time and we cannot simply choose an arbitrary linear order on them in MSO.
+
+It turns out that, for our purpose, we may ask for considerably less.
+For each column we would like to write down a short list of earlier rows, in such a way that we can tell the columns apart by their lists, possibly together with a color.
+
+\par\Needspace{10\baselineskip}
+\paragraph{Descriptions.}
+Let~$D\subseteq B$ be sets of vertices, and fix a finite set~$C$ of colors and a nonnegative integer~$k$.
+A \emph{description} of a vertex~$v\in D$ consists of a color~$c\in C$ and a tuple~$(y_1,\ldots,y_\ell)$ of vertices of~$B$, where~$0\leq\ell\leq k$.
+Two descriptions are equal if they have the same color and their tuples have the same length and agree in every position.
+
+When we are given a description for each vertex of~$D$, we represent these descriptions by one unary predicate~$P_c$ for each color~$c\in C$ and one binary relation~$R_i$ for each position~$i\in\{1,\ldots,k\}$.
+If~$v$ has color~$c$, then~$P_c$ is the only one of the color predicates that holds at~$v$.
+As explained before \cref{l:arcs}, we use~$R_i$ to record the entry in position~$i$ of the tuple of~$v$.
+More precisely, for the tuple~$(y_1,\ldots,y_\ell)$ we have
+\[
+   \{y\in B\mid R_i(v,y)\}=
+   \begin{cases}
+      \{y_i\} & \text{if } i\leq\ell,\\
+      \emptyset & \text{if } i>\ell.
+   \end{cases}
+\]
+
+To \emph{construct} these descriptions in MSO means to give formulas~$\chi_c(v)$ and~$\psi_i(v,y)$ defining the predicates~$P_c$ and the relations~$R_i$, respectively.
+We may choose additional unary parameters for these formulas, but we cannot choose the binary relations~$R_i$ arbitrarily.
+\begin{repeatfigure}
+\input{figures/overview/earlier}
+\end{repeatfigure}
+
+The following theorem is the main technical result of the paper and may be of independent interest.
+We state it directly for families of finite matrices, viewed as structures on their rows as in \cref{sec:preliminaries}.
+Recall that such a family is monadically dependent if no first-order transduction produces all finite graphs from its members.
+Here we describe the columns of a matrix by tuples of rows, so that~$D=V$ and~$B=X\cup V$.
+The important point is that we use the same formulas to describe the columns of all matrices in the family.
+Only the choice of the additional unary parameters may vary from one input to another.
+
+\par\Needspace{15\baselineskip}
+\begin{theorem}[Activation orders]\label{t:activation}
+Let~$\mathcal M$ be a monadically dependent family of finite zero-one matrices, each with row set~$B=X\cup V$ and column set~$V$, where~$X$ and~$V$ are disjoint.
+Suppose that every matrix in~$\mathcal M$ admits an activation order.
+
+Then there are a finite set~$C$ of colors, a constant~$k$ and a single MSO construction with the following property.
+For each matrix in~$\mathcal M$ we can choose the additional unary parameters so that the construction assigns to each column~$v\in V$ a description with a color from~$C$ and a tuple of at most~$k$ rows, so that the following two conditions hold.
+\begin{enumerate}
+\item Distinct columns receive distinct descriptions.
+\item There is one activation order in which, for every~$v\in V$, all rows in the tuple of~$v$ occur strictly before row~$v$.
+\end{enumerate}
+\end{theorem}
+
+We do not require the matrix to have full column rank.
+Conversely, full column rank alone does not guarantee an activation order.
+Take an identity matrix of size at least two and add a single zero row as the only row of~$X$.
+After reading it we cannot tell any column apart from the others.
+In our application it is the minimality of the set~$V$ that lets us deduce the existence of an activation order from a rank condition, as we show in \cref{l:two}.
+
+Readers familiar with learning theory may be reminded here of \emph{recursive teaching dimension}~\cite{Zilles,CCT,Hu} and of \emph{eluder sequences}~\cite[Definition~8]{Hanneke}.
+We discuss these connections in \cref{sec:minima,sec:finite}, where we prove \cref{t:activation}.
+
+For now, let us see how we can use these descriptions.
+For every vertex~$v\in V$ draw an arc from~$v$ to each entry of its tuple.
+Since all arcs point toward earlier rows in one and the same order, this directed graph is acyclic.
+By \cref{l:arcs} we can mark any set of these arcs, and we can do the same for the edges obtained by forgetting their directions.
+
+\subsection{Ordering the vertices from their descriptions}
+
+Suppose that we are given a linear order on some of the vertices of~$V$.
+Among the remaining vertices of~$V$, consider those whose tuples contain only vertices we have already ordered.
+We can compare their descriptions and thus extend our order to these vertices as well.
+We can repeat this step as long as we find such vertices, but we may need an unbounded number of steps.
+We shall use a depth-first search to make the comparisons that we need in a single MSO construction.
+We can choose any depth-first spanning forest and mark its edges and roots by unary parameters, using \cref{l:arcs} for the edges.
+We can then check in MSO that the forest has the required properties.
+We need the given order only later, when we compare the children of each vertex.
+The reason for using a depth-first search is that there are no edges between different subtrees rooted at children of the same vertex.
+This will allow us to compare the children by using only the vertices on the path back to the root and the ordered vertices that we started with.
+A related use of the ancestors to compare siblings in a spanning forest appears in the work of Blumensath and Courcelle~\cite[proof of Theorem~4.12]{BCorder}.
+
+\begin{lemma}\label{l:order}
+Let~$D$ and~$S$ be disjoint sets of vertices and suppose we have a linear order on~$S$.
+Assume that for each vertex of~$D$ we are given a description as defined above, with~$B=D\cup S$.
+Suppose that the descriptions are pairwise distinct and that the arcs from the vertices of~$D$ to their tuple entries in~$D$ form an acyclic directed graph.
+Then we can construct a linear order on~$D$ by an MSO transduction from these data.
+\end{lemma}
+
+
+\begin{proof}
+Forget the directions of the arcs with both endpoints in~$D$ and choose a depth-first spanning forest of the resulting graph.
+For every edge of this graph, one endpoint is an ancestor of the other in the forest.
+Indeed, when the search finishes a vertex, it has visited all its neighbors, so every neighbor discovered after the vertex lies in its subtree.
+
+By \cref{l:arcs} we can mark the edges of the forest, and we also mark its roots.
+Using \cref{l:reach} we can check that the marked edges connect each component and that each component has exactly one marked root.
+To exclude cycles we require that every nonempty set contain a vertex with at most one marked edge to another vertex in the set.
+We can now check the ancestor condition in MSO.
+Indeed, the internal vertices on the path from a vertex to its root are precisely those whose deletion separates the two in the tree.
+
+Imagine a new root whose children are the roots of the forest.
+This allows us to order the roots just as we order the children of any vertex~$u$.
+Let~$P_u$ be the path from the new root to~$u$, omitting the new root itself.
+We order~$S\cup P_u$ by taking~$S$ in its given order followed by the vertices of~$P_u$ in their order on the path.
+
+A child~$w$ of~$u$ may mention a descendant in its tuple, so we look at the whole subtree~$D_w$ rooted at~$w$.
+Some vertex of~$D_w$ has all its tuple entries in~$S\cup P_u$.
+Indeed, take a sink of the acyclic directed graph induced by~$D_w$.
+None of its entries lie in~$D_w$, and by the depth-first search property every entry in~$D$ outside~$D_w$ must be a proper ancestor of~$w$.
+
+For each child we take the least description in its subtree whose tuple uses only vertices of~$S\cup P_u$.
+We compare first the colors in a fixed order, then the lengths of the tuples and finally the tuples lexicographically.
+Since the subtrees are disjoint and the descriptions are distinct, this gives us a linear order on the children of~$u$.
+
+Let us go through the example from the proof sketch once more.
+For convenience we repeat \cref{fig:sketch-order} here.
+\begin{figure}[!ht]
+\begin{repeatfigure}
+\input{figures/overview/order}
+\end{repeatfigure}
+\end{figure}
+
+To compare the roots~$r$ and~$t$, we have only the given order~$s_1<s_2$.
+The root~$r$ itself lists no vertex of~$S$.
+In its tree only~$e$ has all its entries in~$S$, and in the other tree only~$t$ does.
+Since~$(s_1,s_2)<(s_2,s_1)$, we put~$r$ before~$t$.
+
+To compare the children of~$r$, we can use~$s_1<s_2<r$.
+This time we can also use the tuple~$(s_2,r)$ of~$c$, even though the edge from~$c$ to~$r$ is not an edge of the forest.
+Since~$e$ lies in the subtree of~$b$ and~$c$ in the subtree of~$a$, the comparison~$(s_1,s_2)<(s_2,r)$ puts~$b$ before~$a$.
+
+We cannot yet use the tuple~$(s_1,a)$ of~$d$, since~$a$ does not lie on~$P_r$.
+When we compare the children of~$a$, however, we have~$s_1<s_2<r<a$, so we put~$d$ before~$c$.
+In the second tree we put~$g$ before~$h$ because the tuple~$(s_1,t)$ of~$i$ comes before the tuple~$(s_2,t)$ of~$h$.
+
+We now take the preorder of the resulting ordered tree.
+We put each vertex before its descendants.
+For two incomparable vertices we compare the children of their lowest common ancestor leading to them.
+For example, we put~$f$ before~$d$ because at~$r$ we put~$b$ before~$a$.
+We can make all these comparisons at once in MSO, since we know the order on~$S\cup P_u$ for every~$u$ before we order any of the children.
+\end{proof}
+\FloatBarrier

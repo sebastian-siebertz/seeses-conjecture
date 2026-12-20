@@ -1,0 +1,50 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper,
+  vtx/.style={circle,draw=slate,fill=white,inner sep=.3pt,minimum size=6.1mm},
+  selected/.style={draw=teal,fill=teal!10,text=teal,line width=.9pt}]
+  \node[fig title] at (1.45,1.07) {A ladder};
+  \node[fig title] at (6.50,1.07) {Its matrix};
+  \node[fig title] at (11.93,1.07) {The order on the right};
+  \draw[guide] (3.97,1.22)--(3.97,-2.97) (8.95,1.22)--(8.95,-2.97);
+  \foreach \i in {1,...,4}{
+    \coordinate (left\i) at (0,{.13-.91*(\i-1)});
+    \coordinate (right\i) at (2.9,{.13-.91*(\i-1)});
+    \foreach \j in {\i,...,4}
+      \draw[slate!58] (left\i)--(2.9,{.13-.91*(\j-1)});
+  }
+  \foreach \i in {1,...,3} \draw[teal,line width=1.1pt] (left\i)--(right3);
+  \foreach \i in {1,...,4}{
+    \node[vtx] at (left\i) {$a_{\i}$};
+    \node[vtx] at (right\i) {$b_{\i}$};
+  }
+  \node[vtx,selected] at (right3) {$b_3$};
+  \fill[teal!9,rounded corners=3pt] (6.83,.77) rectangle (7.54,-2.84);
+  \foreach \i in {1,...,4}{
+    \node[text=slate] at (4.72,{.39-.72*\i}) {$a_{\i}$};
+    \node[text=slate] at ({4.73+.82*\i},.40) {$b_{\i}$};
+    \foreach \j in {1,...,4}{
+      \ifnum\j<\i
+        \node[text=slate!75] at ({4.73+.82*\j},{.39-.72*\i}) {$0$};
+      \else
+        \node[text=ink] at ({4.73+.82*\j},{.39-.72*\i}) {$1$};
+      \fi
+    }
+  }
+  \node[fill=teal!9,text=teal,inner sep=.7pt] at (7.19,.40) {$b_3$};
+  \draw[teal,rounded corners=2pt,line width=.92pt] (6.88,.01) rectangle (7.50,-2.10);
+  \node[font=\small\sffamily,text=slate] at (11.93,.40) {Neighbors among the~$a_i$};
+  \foreach \i in {1,...,4}{
+    \pgfmathsetmacro{\yy}{.39-.72*\i}
+    \node at (9.90,\yy) {$b_{\i}$};
+    \draw[guide] (10.33,\yy)--(10.64,\yy);
+    \foreach \j in {1,...,\i}{
+      \node[rounded corners=2pt,minimum width=7.6mm,minimum height=5.6mm,
+            fill=soft!55,inner sep=0pt] at ({10.25+.92*\j},\yy) {$a_{\j}$};
+    }
+  }
+  \draw[teal,rounded corners=3pt,line width=.92pt] (10.72,-1.45) rectangle (13.45,-2.09);
+  \node[fill=white,text=teal,inner sep=.7pt] at (9.90,-1.77) {$b_3$};
+\end{tikzpicture}
+\sketchcaption{fig:ladder}{We draw only the edges between the two sides. The three highlighted edges give the ones in column~$b_3$. Even if we forget the indices, we can tell that~$b_2$ comes before~$b_3$, since every neighbor of~$b_2$ on the left is also a neighbor of~$b_3$, and~$b_3$ has one more.}
+\end{figure}

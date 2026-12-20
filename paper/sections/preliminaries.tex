@@ -1,0 +1,274 @@
+\section{Preliminaries}\label{sec:preliminaries}
+
+\subsection{Graphs and matrices}
+
+Our graphs are simple and undirected, and they are finite unless we explicitly allow infinite graphs.
+We write~$V(G)$ for the vertex set of a graph~$G$.
+The degree of a vertex is the number of its neighbors.
+In a \emph{clique} every two distinct vertices are adjacent, and in an \emph{independent set} no two are adjacent.
+For a set~$U\subseteq V(G)$, the \emph{induced subgraph}~$G[U]$ has vertex set~$U$ and contains all edges of~$G$ with both ends in~$U$.
+We write~$G-U$ for the graph obtained by deleting the vertices of~$U$.
+In a subgraph we may also delete edges.
+
+A path is a finite sequence of distinct vertices in which consecutive vertices are adjacent.
+Its length is the number of edges that we traverse.
+We allow a path of length zero.
+Two vertices are in the same \emph{component} if there is a path between them.
+A graph is connected if it has exactly one component.
+An \emph{$X$-$Y$ separator} is a set that meets every path from a vertex of~$X$ to a vertex of~$Y$.
+We allow the separator to contain vertices of~$X$ and~$Y$.
+A cut of~$G$ is a partition into a set~$U$ and its complement.
+It separates~$X$ from~$Y$ if one side contains~$X$ and the other contains~$Y$.
+
+A graph is \emph{bipartite} if we can partition its vertices into two sets so that every edge goes from one set to the other.
+A \emph{matching} between disjoint sets~$X$ and~$Y$ is a set of pairs in~$X\times Y$ in which no vertex occurs twice.
+When we define a matching by a formula, the pairs need not be edges of the input graph.
+When we speak of a matching \emph{in} a graph, we require each pair to be an edge of that graph.
+We write~$[n]=\{1,\ldots,n\}$.
+The square grid of side length~$n$ has vertex set~$[n]\times[n]$, and two vertices are adjacent if they agree in one coordinate and differ by one in the other.
+
+A \emph{forest} is a graph without cycles, and a tree is a connected forest.
+A spanning forest of a graph consists of a tree on each component, using only edges of the graph.
+Once we have chosen a root in each tree, we say that~$u$ is an ancestor of~$v$ if~$u$ lies on the path from the root to~$v$, including the two ends of the path.
+We then call~$v$ a descendant of~$u$.
+The children of~$u$ are its neighbors farther from the root.
+In a \emph{depth-first search} we visit a vertex and recursively explore each neighbor that is still unvisited when we reach it.
+Whenever we finish a component, we start again at any unvisited vertex, until we have visited every vertex.
+The edges along which we first visit the vertices form a \emph{depth-first spanning forest}, with the starting vertex of each component as its root.
+
+In a directed graph we call the ordered pairs of adjacent vertices \emph{arcs} and follow them in their given direction.
+A sink is a vertex with no outgoing arc.
+A directed graph is \emph{acyclic} if it has no directed cycle.
+
+When we speak of a \emph{linear order} we usually give its strict part~$<$.
+This is a transitive, irreflexive relation in which any two distinct elements are comparable.
+We compare two different tuples of the same length \emph{lexicographically} by comparing their entries at the first position where they differ.
+In an indexed family~$(F_i)_{i\in I}$ we allow different indices to give the same set.
+
+We take ranks and perform matrix operations over the two-element field~$\F$, where we add and multiply modulo two.
+For a matrix~$A$ we write~$A(u,v)$ for the entry in row~$u$ and column~$v$, and~$A[U,W]$ for the submatrix with row set~$U$ and column set~$W$.
+When the order matters, we specify the order of the rows and columns.
+A family of vectors is \emph{linearly independent} if no nonempty finite subfamily sums to zero.
+Thus a row is independent of the other rows if we cannot obtain it by adding some of them, where the empty sum is zero.
+The rank of a finite matrix is the largest number of linearly independent rows, or equivalently, columns.
+A matrix has \emph{full column rank} if its columns are linearly independent.
+A square matrix of size~$k$ has \emph{full rank} if its rank is~$k$.
+\vspace{-3mm}
+
+\subsection{Cliquewidth and rankwidth}
+
+We recall the definition of cliquewidth~\cite{CER,COlariu}.
+We start with single vertices, each carrying a label, and use the following three operations.
+\begin{itemize}
+\item We take the disjoint union of two labeled graphs.
+\item For two distinct labels we add all edges between the vertices carrying one label and the vertices carrying the other.
+\item We change the label of all vertices carrying a given label to another label.
+\end{itemize}
+
+We can write down such a construction as a tree.
+Its leaves are the single vertices, a disjoint union has two children, and each of the other operations has one child.
+At the root we forget the labels.
+The \emph{cliquewidth} of a nonempty graph is the least number of labels needed in such a construction.
+We give the empty graph cliquewidth zero.
+A class has bounded cliquewidth if one bound works for all its members.
+By results of Courcelle and Engelfriet~\cite{CE95,CE} and Engelfriet and van Oostrom~\cite{EO}, a class of finite graphs has bounded cliquewidth if and only if we can obtain all its members from finite trees by a single MSO transduction (defined below).
+
+For a class of countable graphs we require one bound for all finite induced subgraphs of its members.
+Equivalently, we can obtain every graph in the class from a possibly infinite tree by a single MSO transduction that is fixed for the whole class~\cite[Proposition~2.4 and the discussion following it]{CXV}.
+We discuss this equivalence in \cref{sec:countable}.
+
+Let~$A$ be the adjacency matrix of~$G$, so that~$A(u,v)=1$ precisely when~$u$ and~$v$ are adjacent.
+The \emph{cut-rank} of~$U\subseteq V(G)$ is
+\[
+                        \rho(U)=\rk A[U,V(G)\setminus U].
+\]
+
+Interchanging the two sides just transposes the matrix.
+We will use the \emph{submodularity} of cut-rank~\cite[Corollary~4.2]{Oum}, which says that for any two sets of vertices~$U$ and~$W$ we have
+\[
+   \rho(U\cap W)+\rho(U\cup W)\leq \rho(U)+\rho(W).
+\]
+
+Take a tree of maximum degree at most three whose leaves are in bijection with the vertices of~$G$.
+Deleting an edge of the tree partitions the leaves into two sets and thus gives a cut of~$G$.
+The \emph{rankwidth} of~$G$ is the least possible maximum cut-rank over the edges of such a tree~\cite{OS}.
+For graphs with at most one vertex we put it equal to zero.
+Oum and Seymour \mbox{\cite[Proposition~6.3]{OS}} showed that a class of finite graphs has bounded cliquewidth if and only if it has bounded rankwidth.
+
+\subsection{Structures and formulas}
+
+A \emph{relational structure} consists of a set, called its domain, and relations on this set.
+The language specifies the names of the relations and the number of arguments of each.
+For a graph the domain is its vertex set and the only relation is adjacency.
+
+We will often regard a zero-one matrix~$A$ as a relational structure.
+Suppose that the rows are indexed by a set~$B$ and the columns by a subset~$V\subseteq B$.
+Put~$X=B\setminus V$.
+We take~$B$ as the domain of our structure and use two unary predicates~$X$ and~$V$ to distinguish the elements that index only a row from those that index both a row and a column.
+We use one binary relation~$E$ on~$B$, given by
+\[
+             E=\{(y,v)\in B\times V\mid A(y,v)=1\}.
+\]
+
+In particular, for every~$x\in X$ and every~$y\in B$, the formula~$E(y,x)$ is false, since there is no column indexed by~$x$.
+When the matrix itself is denoted by~$E$, we thus read the formula~$E(y,v)$ as saying that the entry in row~$y$ and column~$v$ is one.
+
+Notice that each~$v\in V$ occurs only once in the domain.
+In \cref{fig:matrix-structure}, for example, we can read row~$a$ by looking at the arrows leaving~$a$ and column~$a$ by looking at the arrows entering the very same element~$a$.
+\input{figures/matrix-structure}
+
+In \emph{first-order logic} (FO) we build formulas from equality and the relations of our structure using Boolean operations and existential and universal quantification over elements.
+In \emph{monadic second-order logic} (MSO) we may in addition use set variables, test membership and quantify over subsets of the domain.
+On an infinite structure we allow all subsets, including infinite ones.
+To allow quantification over edge sets we can take the vertices and edges together as our domain, distinguish them by unary predicates and use the incidence relation between them.
+
+We write~$\bar x$ for a tuple of variables and~$\bar a$ for a tuple of elements.
+We allow repetitions unless we say otherwise.
+We write~$B\models\varphi(\bar a)$ if the formula~$\varphi(\bar x)$ holds in the structure~$B$ when we give the variables in~$\bar x$ the values in~$\bar a$.
+We say that~$\varphi(\bar x)$ \emph{defines} a relation~$R$ in~$B$ if, for every tuple~$\bar a$ of the appropriate length, we have~$\bar a\in R$ if and only if~$B\models\varphi(\bar a)$.
+When we fix the values of some free variables, we call these values \emph{parameters}.
+A formula with no free variables is a \emph{sentence}.
+The MSO theory of a class consists of the MSO sentences that hold in every member of the class.
+It is \emph{decidable} if there is an algorithm that decides membership in this set.
+
+\subsection{MSO transductions}\label{sec:transductions}
+
+We use the following notion of an MSO transduction~\cite{CE}.
+We first \emph{mark} a fixed number of subsets of the input domain.
+This means that we add a unary predicate for each of the sets, and we may choose the sets independently.
+An MSO formula~$\delta(x)$ on the resulting structure selects the output domain.
+For each relation symbol~$R$ of the output language we give an MSO formula~$\varphi_R(\bar x)$ with one free element variable for each argument of~$R$.
+For a tuple of selected elements we put
+\[
+                    R(\bar a)\quad\Longleftrightarrow\quad
+                    \varphi_R(\bar a)\text{ holds in the marked input.}
+\]
+
+For \cref{t:main} we require that every input give an output for every choice of the marks.
+In \cref{sec:conclusion} we also allow an MSO sentence~$\chi$ that specifies which choices of the marks are allowed.
+In this case we obtain an output only if the marked input satisfies~$\chi$.
+
+In the more general version of a copying MSO transduction we may also take a fixed number~$k$ of disjoint copies of the input before we mark any sets.
+The transduction in \cref{t:main} uses no copies.
+In the proof, however, it is convenient to use copies in intermediate steps when the same vertex plays several roles.
+For instance, in \cref{sec:questions} we ask several questions about each column and use one copy of the column for each question.
+Since the vertices of the final graph are vertices of the original input, we can eliminate these intermediate copies by \cref{l:composition} below.
+Formally, for an input with domain~$B$ we thus work on~$B\times[k]$.
+Each copy carries the input relations, we have a unary predicate for each copy, and a binary relation tells us whether two elements have the same first coordinate.
+We can now mark sets and use formulas as above.
+For example, to display a matrix as a bipartite graph, we take a copy of the rows and a second copy in which we keep only the columns.
+We join a row in the first copy to a column in the second if the corresponding entry is one.
+In this way even a diagonal entry equal to one gives an edge between two distinct vertices.
+For an FO transduction we use first-order formulas throughout.
+In particular, we can still mark sets before applying these formulas.
+
+We say that a transduction \emph{produces} a structure if we obtain the structure for some choice of the marks.
+To transduce a class~$\cD$ from a class~$\cC$ we have to produce every member of~$\cD$ from some member of~$\cC$ by one fixed transduction.
+There may be additional outputs.
+We call a class of structures \emph{monadically dependent} if no single first-order transduction produces all finite graphs from the class.
+
+For the proof of \cref{t:main} we fix a class~$\cC$ of finite graphs.
+We call~$\cC$ \emph{universal} if we can obtain all finite graphs from~$\cC$ by a single MSO transduction without copies or restrictions on the choice of the marks. 
+All our constructions are \emph{uniform}, that is,
+we fix the formulas and the number of marks once for the class.
+\medskip 
+
+We shall use the following standard observations about MSO transductions.
+They are so simple and so frequently used that we will not mention them each time we apply them.
+
+For example, we often want to make several choices in the same graph.
+In the construction of a grid, for instance, we shall need three matchings, all defined by the same formula.
+Here we use the freedom to choose the unary parameters independently.
+
+\begin{lemma}[Immediate from the definitions]\label{l:marks}
+We can use a fixed number of instances of a formula with independent choices of its unary parameters in one MSO transduction.
+We may also name a bounded number of individual vertices in any prescribed order.
+\end{lemma}
+
+The following observation explains how we can decide a question about an output by asking a question about the input.
+
+\begin{lemma}[Backward translation~{\cite[Lemma~3.7]{BC}}]\label{l:backward}
+Given an MSO transduction and an MSO sentence~$\varphi$, we can compute an MSO sentence that holds on an input if and only if some output satisfies~$\varphi$.
+\end{lemma}
+
+We will usually describe a transduction in several steps and call this an \emph{MSO construction}.
+For example, we may define a second adjacency relation and then use both adjacency relations in the next step.
+
+\begin{lemma}[Composition, see e.g.~{\cite{CV,BC}}]\label{l:composition}
+A fixed finite sequence of MSO transductions can be carried out by a single MSO transduction.
+If all vertices of the final output come from one fixed copy of the input, then this single transduction needs no copies, even if we used them in intermediate steps.
+\end{lemma}
+
+Both translations work on infinite structures as well~\cite[Propositions~2.1 to~2.3]{CXV}.
+For instance, to quantify over a set of vertices in the copied structure we quantify over one set in the input for each copy.
+
+We shall often choose our marks by a combinatorial argument.
+For instance, in \cref{sec:overview} we used orders on two sets to describe the three matchings.
+We need no formula that finds these orders or checks how we chose the matchings.
+This is a direct consequence of \cref{l:composition} and the definition of the transduction order~\cite[Definition~6.1]{BC}.
+
+\begin{lemma}\label{l:uniform}
+Suppose that a fixed MSO construction on~$\cC$ produces every finite graph for suitable choices of its marks, with the output vertices in the original input.
+Then~$\cC$ is universal, even if other choices give relations that are not graphs.
+\end{lemma}
+
+\begin{proof}
+If a choice is disallowed at some step, we let the final domain be empty.
+For all other choices we join two distinct output vertices if the edge formula holds in at least one of the two directions.
+We always obtain a simple graph and keep all the intended outputs.
+\end{proof}
+
+When our goal is to obtain all finite graphs, we can even allow copies in the output.
+This will allow us to work with copying transductions whenever convenient.
+The idea is to ask for a larger graph in which we can find the graph we want inside a single copy.
+For a related argument eliminating copies from first-order transductions, see Braunfeld et al.~\cite[Lemmas~8.5 and~8.6]{BNOS}.
+
+\begin{lemma}\label{l:copies}
+If a class of finite graphs MSO-transduces all finite graphs with copies, then it is universal.
+\end{lemma}
+\begin{proof}
+Suppose we use~$k$ copies and want to obtain~$F$.
+By the vertex Ramsey theorem of Folkman, see Brown and R\"odl~\cite{BrownRodl}, there is a graph~$H$ in which every vertex coloring with~$k$ colors gives a monochromatic induced copy of~$F$.
+Obtain~$H$ by our transduction and color its vertices by their copy indices.
+On the copied input, before restricting the domain to~$H$, use one more mark to select the vertices of such a copy of~$F$.
+In the first copy of the input we select a vertex whenever one of its copies is marked.
+Each has just one such representative, since the marked vertices all have the same copy index.
+For two selected vertices we test adjacency in~$H$ on their marked representatives.
+Now apply \cref{l:composition,l:uniform}.
+\end{proof}
+
+\subsection{Paths and sets of edges}
+
+We frequently want to follow paths in a graph whose edges we have just defined.
+It is easy to do this, as stated in the next lemma.
+
+\begin{lemma}[{\cite[Chapter~5]{CE}}]\label{l:reach}
+If the arcs of a directed graph are MSO-definable, then so is reachability, also when we restrict the paths to a given set of vertices.
+\end{lemma}
+
+In general we cannot mark an arbitrary set of edges.
+Suppose, however, that each vertex~$v$ has a tuple of at most~$k$ neighbors, where~$k$ is fixed, and that for every edge at least one endpoint occurs in the tuple of the other.
+We assume that we have already defined binary relations~$R_1,\ldots,R_k$ by MSO formulas, where
+\[
+    R_i(v,w)\quad\Longleftrightarrow\quad
+    w\text{ is the }i\text{th entry of the tuple of }v.
+\]
+
+If the tuple of~$v$ has fewer than~$i$ entries, then~$R_i(v,w)$ is false for every~$w$.
+In our application, \cref{t:activation} gives us the formulas defining these relations.
+We cannot choose the tuples arbitrarily in MSO, but once they are given, we can choose which positions to mark in each tuple.
+
+\begin{lemma}\label{l:arcs}
+Suppose that each vertex has a tuple of at most~$k$ vertices given by MSO formulas as above.
+Draw an arc from each vertex to each entry of its tuple.
+With~$k$ unary parameters we can select any subset of the arcs, or any subset of the edges obtained by forgetting their directions.
+\end{lemma}
+\begin{proof}
+For each position~$i$ we mark the set~$P_i$ of vertices~$v$ for which we want the arc to the~$i$th entry of the tuple of~$v$.
+We then select the arc from~$v$ to~$w$ if
+\[
+    \bigvee_{i=1}^{k}\bigl(v\in P_i\wedge R_i(v,w)\bigr).
+\]
+
+For an undirected edge we check whether we have selected it in either direction.
+\end{proof}

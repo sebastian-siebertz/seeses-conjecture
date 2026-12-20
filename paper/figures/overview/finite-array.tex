@@ -1,0 +1,17 @@
+\begin{proofpanel}
+  \node[sk head] at (1.52,1.09) {Old rows};
+  \foreach \j in {1,2,3}{
+    \node at (1.2*\j-.9,.41) {$t_{\the\numexpr4-\j\relax}$};
+    \foreach \i in {1,2}
+      \node[sk cell,minimum width=11mm,fill=soft!44] at (1.2*\j-.9,.43-.63*\i) {$\bullet$};}
+  \draw[sk step] (3.65,-.48)--(5.25,-.48);
+  \node[sk head] at (7.41,1.09) {One more row};
+  \foreach \j in {1,2,3}{
+    \node at (1.2*\j+5,.41) {$t_{\the\numexpr4-\j\relax}$};
+    \foreach \i in {1,2}
+      \node[sk cell,minimum width=11mm,fill=soft!44] at (1.2*\j+5,.43-.63*\i) {$\bullet$};
+    \node[sk cell,minimum width=11mm,fill=ochre!17,text=ochre] at (1.2*\j+5,-1.46) {$d_{\the\numexpr4-\j\relax}$};}
+  \node[sk label,anchor=west] at (9.68,-.48) {Old entries\\lie outside~$D$.};
+  \node[sk label,anchor=west,text=ochre] at (9.68,-1.46) {New entries\\belong to~$D$.};
+\panelcaption{finite-array}{We show three useful examples for~$D=D(\bar u)$, with tests~$t_1,t_2,t_3$ in this order. The column~$d_3$ is ruled out by~$t_3$ and agrees with both earlier examples. In the array their tests stand to its right.}
+\end{proofpanel}

@@ -1,0 +1,56 @@
+\begin{proofpanel}
+  \tikzset{
+    tree point/.style={sk vertex,minimum size=6.9mm,inner sep=0pt},
+    visit/.style={circle,inner sep=0pt,minimum size=4.2mm,
+      font=\scriptsize\sffamily\bfseries,fill=#1,text=white,draw=white,line width=.6pt},
+    visit/.default=ochre,
+    note/.style={sk label,anchor=west,align=left},
+    heading/.style={sk head,anchor=west},
+    pair/.style={font=\small,fill=white,inner sep=1.6pt,rounded corners=2pt}}
+  \node[sk head] at (2.76,.55) {How we choose the order};
+  \node[sk head] at (11.57,.55) {The spanning forest on the right of~$S$};
+  \fill[blue!6,rounded corners=6pt] (5.83,.96) rectangle (7.94,-9.22);
+  \node[sk head,text=blue] at (6.885,.55) {Separator};
+  \node[text=blue] at (6.885,-.08) {$S$};
+  \foreach \i/\y in {1/-2.35,2/-6.44}{
+    \node[tree point,draw=blue] (s\i) at (6.885,\y) {$s_{\i}$};
+    \node[visit=blue] at (s\i.42) {\i};}
+  \draw[sk step] (6.885,-3.04)--(6.885,-5.75);
+  \node[text=blue] at (6.885,-8.26) {$s_1<s_2$};
+  \node[heading] at (0,-.17) {The two roots};
+  \node[note] at (0,-.97) {In the tree rooted at~$r$, only~$e$ lists\\vertices of~$S$ alone. We compare\\its list with that of~$t$.};
+  \draw[guide] (0,-1.85)--(5.47,-1.85);
+  \node[heading] at (0,-2.25) {The children of~$r$};
+  \node[note] at (0,-2.97) {We know~$s_1<s_2<r$. Below~$r$, we\\can use only the lists of~$e$ and~$c$.};
+  \node[text=teal] at (2.71,-4.01) {$\underbrace{(s_1,s_2)}_{\text{list of }e}<\underbrace{(s_2,r)}_{\text{list of }c}$};
+  \node[note] at (0,-4.87) {Thus we visit~$b$ before~$a$.};
+  \draw[guide] (0,-5.27)--(5.47,-5.27);
+  \node[heading] at (0,-5.69) {One level further down};
+  \node[note] at (0,-6.72) {At~$b$ we know~$s_1<s_2<r<b$,\\so~$(s_1,s_2)<(s_2,b)$ puts~$e$ first.\\At~$a$ we have~$(s_1,a)<(s_2,r)$,\\so we visit~$d$ before~$c$.};
+  \draw[guide] (0,-7.65)--(5.47,-7.65);
+  \node[heading] at (0,-8.04) {The second tree};
+  \node[note] at (0,-8.78) {We compare the lists of~$i$ and~$h$\\to put~$g$ first. At~$g$ we visit~$i$ first.};
+  \foreach \x in {8.24,11.69}
+    \fill[teal!6,rounded corners=6pt] (\x,-1.48) rectangle (\x+3.26,-4.57);
+  \fill[teal!6,rounded corners=6pt] (8.24,-6.29) rectangle (11.50,-9.22);
+  \fill[teal!6,rounded corners=6pt] (11.69,-6.29) rectangle (14.95,-7.67);
+  \foreach \v/\x/\y in {r/11.595/-.22,a/9.87/-1.98,b/13.32/-1.98,
+      c/9.05/-3.68,d/10.69/-3.68,e/12.50/-3.68,f/14.14/-3.68,
+      t/11.595/-5.09,g/9.87/-6.78,h/13.32/-6.78,i/9.05/-8.40,j/10.69/-8.40}{
+    \node[tree point] (\v) at (\x,\y) {$\v$};}
+  \foreach \p/\q in {r/a,r/b,a/c,a/d,b/e,b/f,t/g,t/h,g/i,g/j}
+    \draw[line width=.8pt] (\p)--(\q);
+  \foreach \v/\num/\list in {r/3/{b},a/7/{r,c},b/4/{e},c/9/{s_2,r},d/8/{s_1,a},
+      e/5/{s_1,s_2},f/6/{s_2,b},t/10/{s_2,s_1},g/11/{t,i},h/14/{s_2,t},i/12/{s_1,t},j/13/{s_2,g}}{
+    \node[visit] at (\v.42) {\num};
+    \tikzset{entry/.style={pair}}
+    \ifnum\num=5 \tikzset{entry/.append style={draw=blue,fill=blue!6,text=blue}}\fi
+    \ifnum\num=10 \tikzset{entry/.append style={draw=blue,fill=blue!6,text=blue}}\fi
+    \node[entry] at ([yshift=-5.9mm]\v.center) {$(\list)$};}
+  \draw[guide] (0,-9.58)--(14.98,-9.58);
+  \foreach \v [count=\i] in {s_1,s_2,r,b,e,f,a,d,c,t,g,i,j,h}{
+    \ifnum\i<3\def\shadecol{blue}\else\def\shadecol{ochre}\fi
+    \node[visit=\shadecol] at (-.64+1.085*\i,-9.96) {\i};
+    \node at (-.64+1.085*\i,-10.43) {$\v$};}
+\panelcaption{order}{Extending the order on~$S$ to two trees. All vertices of the forest have the same color. We show each list below its vertex and draw only the edges of the spanning forest. The root~$r$ lists only~$b$, which in turn lists only~$e$. The two lists in blue give us~$(s_1,s_2)<(s_2,s_1)$, so we visit the tree rooted at~$r$ before the tree rooted at~$t$. The blue numbers give the order on~$S$ and the orange numbers show the order of visits.}
+\end{proofpanel}

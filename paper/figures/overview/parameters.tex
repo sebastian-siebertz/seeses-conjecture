@@ -1,0 +1,13 @@
+\begin{proofpanel}
+  \node[sk head] at (0,1.28) {Set parameters};
+  \node[sk head] at (4.38,1.28) {One formula};
+  \node[sk head] at (9.16,1.28) {Three matchings};
+  \node[sk vertex,minimum size=9mm] (phi) at (4.38,0) {$\varphi$};
+  \foreach \y/\col/\name/\target/\word in {.64/blue/0/i/Copy,0/ochre/1/{i+1}/Right,-.64/teal/t/{i+t}/Down}{
+     \node[anchor=east,text=\col] at (1.13,\y) {$(Z_1^{\name},\ldots,Z_m^{\name})$};
+     \draw[arrow,\col] (1.43,\y) to[out=0,in=180] (phi.west);
+     \draw[arrow,\col] (phi.east) to[out=0,in=180] (7.12,\y);
+     \node[anchor=west] at (7.34,\y) {$u_i\mapsto v_{\target}$};
+     \node[sk label,anchor=west,text=\col] at (10.02,\y) {\word};}
+\panelcaption{parameters}{We use the same formula three times. The superscripts distinguish the three choices of sets. The indices on the right describe the resulting pairs and are never given to the formula.}
+\end{proofpanel}

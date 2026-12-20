@@ -1,0 +1,48 @@
+\begin{proofpanel}
+  \node[sk head] at (1.71,1.04) {Four edges in order};
+  \node[sk head] at (6.56,1.04) {Match the full lists};
+  \node[sk head] at (11.71,1.04) {Shift by one};
+  \foreach \i in {1,...,7}{
+    \coordinate (p\i) at (.57*\i-.57,0);
+    \coordinate (q\i) at (.57*\i-.57,-1.47);}
+  \foreach \i/\j in {1/5,3/7,6/2}
+    \draw[slate!48] (p\i)--(q\j);
+  \foreach \i in {1,...,7}{
+    \node[sk dot] at (p\i) {};
+    \node[sk dot] at (q\i) {};}
+  \foreach \i/\j [count=\pos] in {2/1,4/3,5/4,7/6}{
+    \draw[teal,line width=1.1pt] (p\i)--(q\j);
+    \foreach \pt in {p\i,q\j}
+      \node[sk dot,fill=teal,draw=teal] at (\pt) {};
+    \node[above=2pt,text=teal] at (p\i) {$\pos$};
+    \node[below=2pt,text=teal] at (q\j) {$\pos$};}
+  \draw[sk step] (3.77,-.735)--(4.7,-.735);
+  \foreach \i in {1,...,4}{
+    \pgfmathsetmacro{\xx}{5.21+.9*(\i-1)}
+    \draw[blue,thick] (\xx,0)--(\xx,-1.47);
+    \foreach \y in {0,-1.47}
+      \node[sk dot,fill=blue,draw=blue] at (\xx,\y) {};
+    \node[above=2pt] at (\xx,0) {$u_{\i}$};
+    \node[below=2pt] at (\xx,-1.47) {$v_{\i}$};}
+  \draw[sk step] (8.35,-.735)--(9.38,-.735);
+  \begin{scope}[xshift=9.91cm]
+    \fill[soft!48,rounded corners=3pt] (3.25,.62) rectangle (3.95,-2.09);
+    \draw[slate,dashed] (3.6,0)--(3.6,-1.47);
+    \foreach \i in {1,2,3}{
+      \draw[ochre,line width=1.1pt] (.9*\i-.9,0)--(.9*\i,-1.47);
+      \node[sk dot,fill=ochre,draw=ochre] at (.9*\i-.9,0) {};
+      \node[sk dot,fill=ochre,draw=ochre] at (.9*\i,-1.47) {};}
+    \foreach \i in {1,...,5}{
+      \node[above=2pt] at (.9*\i-.9,0) {$u_{\i}$};
+      \node[below=2pt] at (.9*\i-.9,-1.47) {$v_{\i}$};}
+    \foreach \x/\y in {2.7/0,0/-1.47}{
+      \draw[slate,thick] (\x-.09,\y-.09)--(\x+.09,\y+.09)
+                         (\x-.09,\y+.09)--(\x+.09,\y-.09);}
+    \foreach \y in {0,-1.47}
+      \node[sk dot,draw=slate] at (3.6,\y) {};
+  \end{scope}
+  \node[sk label] at (1.71,-2.52) {Keep the highlighted edges};
+  \node[sk label,text=blue] at (6.56,-2.52) {$u_i\mapsto v_i$};
+  \node[sk label,text=ochre] at (11.71,-2.52) {$u_i\mapsto v_{i+1}$};
+\panelcaption{repeat}{Once we can match any two increasing lists of length four in order, we can choose the lists again. On the right we omit~$u_4$ and~$v_1$ and append one spare vertex on each side. Matching~$(u_1,u_2,u_3,u_5)$ with~$(v_2,v_3,v_4,v_5)$ in order gives exactly the three orange pairs after we drop the dashed pair.}
+\end{proofpanel}

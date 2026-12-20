@@ -1,0 +1,14 @@
+\begin{proofpanel}
+  \node[sk head,anchor=east] at (1.15,.42) {Answer};
+  \node[sk head,anchor=east] at (1.15,-.65) {List};
+  \foreach \i/\j/\col in {1/1/blue,2/4/ochre,3/2/blue,4/5/ochre,5/3/blue}{
+    \node[sk vertex,fill=\col!9,draw=\col] (r\i) at (1.03*\i+.94,.42) {$r_{\j}$};}
+  \foreach \i/\j in {1/1,2/3,3/5}{
+    \node[sk vertex,fill=blue!9,draw=blue] (t\i) at (1.03*\i+1.97,-.65) {$r_{\i}$};
+    \draw[blue,arrow] (r\j)--(t\i);}
+  \node[sk vertex,draw=blue,fill=blue!9] at (7.5,.42) {$r_i$};
+  \node[sk label,anchor=west] at (8.06,.42) {Answer of the second kind};
+  \node[sk vertex,draw=ochre,fill=ochre!9] at (7.5,-.65) {$r_i$};
+  \node[sk label,anchor=west] at (8.06,-.65) {Answer of the first kind};
+\panelcaption{answers}{Each circle at the top stands for a register containing a row. All five answers are available for later questions. Only positions~$1,3,5$ contain answers of the second kind. These rows come before~$v$ and go into its list.}
+\end{proofpanel}

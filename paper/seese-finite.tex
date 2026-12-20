@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\newcommand{\papertitle}{Graph classes with decidable MSO theory have bounded cliquewidth}
+\newcommand{\papersubtitle}{Seese's conjecture is true}
+\newcommand{\paperauthor}{Sebastian Siebertz}
+\title{\papertitle}
+\author{\paperauthor}
+\date{}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthor},pdfsubject={\papersubtitle}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Graph classes with decidable MSO theory\\[2pt]
+    have bounded cliquewidth\par}
+  \vspace{5pt}
+  {\Large\itshape\color{ink} \papersubtitle\par}
+  \vspace{10pt}
+  {\large \paperauthor\par}
+\end{center}
+\begin{abstract}
+  \noindent
+We prove that every class of finite graphs with a decidable monadic second-order theory has bounded cliquewidth, as conjectured by Seese in 1991.
+In fact, we show that from any class of finite graphs of unbounded cliquewidth we can obtain all finite graphs by a monadic second-order transduction.
+We also prove the conjecture for classes that may contain countably infinite graphs.
+\end{abstract}
+
+\input{sections/introduction}
+\par\Needspace{8\baselineskip}
+\input{sections/overview}
+\par\Needspace{7\baselineskip}
+\input{sections/preliminaries}
+\input{sections/matchings}
+\par\Needspace{10\baselineskip}
+\input{sections/descriptions}
+\input{sections/linkages}
+\input{sections/minima}
+\input{sections/finite}
+\input{sections/countable}
+\input{sections/conclusion}
+
+\section*{Use of AI}
+I developed the proof in conversation with OpenAI's Codex.
+My idea was to try to find a large matching and, if this was not possible, to use a small separator to order the part of the graph on which we wanted to replace CMSO by MSO.
+The idea was to order the few vertices of the separator and then use a depth-first search to extend this order.
+This approach was inspired by my joint work on sub-connectivity logic~\cite{SubConn} and on tree-ordered weakly sparse graphs~\cite{TreeOrdered}.
+Codex introduced activation orders to carry out this approach and wrote out all the technical details of the proof.
+We then developed the presentation of the proof in the course of our discussions.
+
+With the help of Codex, I have used Lean to verify every theorem and corollary in this paper, assuming that the results we use from the literature are correct.
+For Seese's conjecture itself, the formal proof uses only the result of Dreier, M\"ahlmann and Toru\'nczyk~\cite{DMT26} on the exclusion of certain arrays and the undecidability of the MSO theory of all finite graphs \mbox{\cite[Theorem~5.6]{CE}}.
+The proofs of the corollaries in \cref{sec:conclusion} use further results cited there.
+I plan to make the Lean files publicly available after Christmas 2026, once I have worked out how best to share them.
+
+\input{references}
+\end{document}

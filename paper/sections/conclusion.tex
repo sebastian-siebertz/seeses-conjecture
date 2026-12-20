@@ -1,0 +1,148 @@
+\section{Consequences and further questions}\label{sec:conclusion}
+
+We return to finite graphs.
+By \cref{c:seese}, if a class~$\cC$ has a decidable MSO theory, we can obtain its members from trees.
+We would like the class of trees itself to have a decidable MSO theory.
+
+\subsection{The MSO theory of clique expressions}
+
+Here we use the version of \cref{sec:transductions} allowing copies and a sentence that specifies which choices of the parameters are allowed.
+We use the following version of clique expressions~\cite{BGP,Siebertz}.
+An expression is a rooted tree whose leaves introduce single labeled vertices.
+At a node with one child we may change the labels according to a map on the label set.
+At a join node we take the disjoint union of the graphs given by its children, of which there may be any positive number.
+For two vertices from different children we add an edge if their labels occur together in the table at this node.
+The two labels may be equal.
+An empty table gives us an ordinary disjoint union.
+The same graph may have many expressions, as in \cref{fig:two-expressions}.
+We can keep every expression produced by our transduction, since each one tells us how to recover the input graph.
+
+\input{figures/expressions}
+
+Courcelle~\cite[Question~9.4]{CXV} asked whether decidability of the MSO theory already gives us a coding by trees in both directions.
+He called such a class \emph{strongly tree-definable}.
+For finite graphs we can now answer his question by combining \cref{c:seese} with the construction of clique expressions from~\cite[Theorem~1.1]{Siebertz}, see also Hlin\v{e}n\'y and Seese~\cite{HS}.
+We state it for nonempty graphs to avoid a convention for an expression for the empty graph.
+
+\begin{corollary}\label{c:trees}
+For every class~$\cC$ of nonempty finite graphs with a decidable MSO theory there is a class~$\mathscr T$ of finitely labeled rooted trees with a decidable MSO theory and MSO transductions in both directions with the following properties.
+Every graph in~$\cC$ is mapped to at least one tree in~$\mathscr T$, and every tree obtained from a graph~$G$ in this way is mapped back to~$G$.
+Moreover, every tree in~$\mathscr T$ is obtained in this way.
+\end{corollary}
+
+\begin{proof}
+By \cref{c:seese} we can fix a bound on the cliquewidth of the graphs in~$\cC$.
+Apply the transduction of~\cite[Theorem~1.1]{Siebertz} for this bound, and take as~$\mathscr T$ the class of \emph{all} its outputs on~$\cC$.
+It produces at least one clique expression for each input graph, and every expression it produces describes that graph.
+By \cref{l:backward} we can therefore decide whether a sentence holds in some tree in~$\mathscr T$ by translating it back to the input.
+
+In the other direction we simply evaluate the expression.
+The vertices are the leaves.
+For any two leaves we can follow their labels on the paths to the root, using one set of nodes for each possible label on each path.
+The only node at which the two vertices belong to different inputs is their lowest common ancestor.
+We therefore read off their adjacency from the table at this node and their labels just before the join.
+This gives the required MSO transduction.
+\end{proof}
+
+\subsection{The transduction order on classes of finite graphs}
+
+Write~$\cD\leq_{\MSO}\cC$ if we can obtain all graphs in~$\cD$ from graphs in~$\cC$ by an MSO transduction, again allowing a fixed number of copies.
+As before, we allow additional outputs.
+Two classes are equivalent if each can be obtained from the other.
+
+In \emph{counting MSO} (CMSO) we may also test whether~$|Z|\equiv r\pmod m$ for fixed integers~$m>0$ and~$0\le r<m$.
+We write~$\cD\leq_{\mathsf{CMSO}}\cC$ if we can obtain~$\cD$ from~$\cC$ by a transduction in this logic.
+The composition property of \cref{l:composition} also holds for counting MSO on finite structures.
+To test the size of a set modulo~$m$ we consider the finitely many ways in which the residues of the sizes of its parts in the different copies can add up to the desired residue.
+
+Blumensath and Courcelle~\cite{BC} studied both the representation of graphs by their incidence structures, where we can quantify over edge sets, and the representation by adjacency, which we use here.
+They obtained a complete description of the transduction order in the first case and asked whether the same list of classes suffices in the second case.
+
+Let us briefly recall how the different parts of the answer fit together.
+Ganian, Hlin\v{e}n\'y, Ne\v{s}et\v{r}il, Obdr\v{z}\'alek and Ossona de Mendez~\cite{Ganian} showed that the classes of bounded shrubdepth are, up to equivalence, represented by trees of bounded height.
+With Ossona de Mendez and Pilipczuk we showed that from every class of unbounded shrubdepth we can obtain all paths, even by a first-order transduction~\cite{OPS}.
+Classes that can be obtained from paths by an MSO transduction are precisely the classes of bounded linear cliquewidth~\cite{CE}.
+We obtain the definition of \emph{linear cliquewidth} by requiring that at every disjoint union in a binary clique expression one of the two graphs consists of a single vertex.
+Boja\'nczyk and Ohlmann~\cite{BO} proved that every class of bounded cliquewidth and unbounded linear cliquewidth MSO-transduces all trees.
+\cref{t:main} deals with the remaining case.
+
+We write~$\mathscr T_h$ for the class of trees that can be rooted so that the distance of each vertex from the root is at most~$h$.
+Thus~$\mathscr T_1$ is the class of stars.
+We give the list for classes of unbounded order, so we omit height zero, which would give only the one-vertex tree.
+
+\begin{corollary}\label{c:hierarchy}
+The relations~$\leq_{\MSO}$ and~$\leq_{\mathsf{CMSO}}$ on classes of finite graphs coincide.
+Every class containing arbitrarily large graphs is equivalent to exactly one of the classes in the following strictly increasing list,
+\[
+  \mathscr T_1 < \mathscr T_2 < \mathscr T_3 < \cdots
+           < \mathsf{Paths} < \mathsf{Trees} < \mathsf{Graphs}.
+\]
+\end{corollary}
+\begin{proof}
+Boja\'nczyk and Ohlmann~\cite[Theorem~1.4]{BO} give this list for counting MSO and show that the two orders agree up to and including the class of all trees.
+Suppose that~$\cD\leq_{\mathsf{CMSO}}\cC$.
+If~$\cC$ has bounded cliquewidth, then it can be obtained from trees.
+By \cref{l:composition} the same holds for~$\cD$, so the result just cited gives~$\cD\leq_{\MSO}\cC$.
+If~$\cC$ has unbounded cliquewidth, we obtain~$\cD\leq_{\MSO}\cC$ directly from \cref{t:main}.
+The converse is immediate.
+
+For completeness, whenever the input class has bounded order, we can replace every counting test by a finite disjunction over the possible sizes of a set.
+A class of bounded order can be obtained from any class of unbounded order by selecting a bounded number of vertices and specifying the desired graph on them by colors.
+In fact, from any nonempty graph we may select one vertex, make a fixed number of copies and use colors to specify any graph up to this size.
+Thus all classes of bounded order that contain a nonempty graph are equivalent.
+Below these we have only the class consisting of the empty graph and the empty class.
+\end{proof}
+
+In particular, every class of unbounded linear cliquewidth MSO-transduces all trees.
+If the cliquewidth is bounded, this is the result of Boja\'nczyk and Ohlmann, and if it is unbounded, we can even obtain all graphs.
+This gives the two remaining steps proposed in~\cite[Conjectures~2 and~3]{OPS}.
+
+The two logics therefore give the same transduction order on classes of graphs.
+They can still differ in the graph properties they express.
+For instance, on edgeless graphs we can test in counting MSO whether the number of vertices is even, while in MSO we cannot do this~\cite{CE}.
+
+\subsection{Monadic dependence for MSO}
+
+Consider an MSO formula~$\varphi(\bar x,\bar y)$ on graphs with a fixed finite number of unary colors.
+Both tuples consist of vertex variables.
+We say that the formula has the \emph{independence property} on a class~$\cC$ with these colors if for every positive integer~$n$ we can find a coloring of some graph in~$\cC$, tuples~$\bar a_1,\ldots,\bar a_n$ and a tuple~$\bb_I$ for every subset~$I\subseteq\{1,\ldots,n\}$ such that
+\[
+                        \varphi(\bar a_i,\bb_I)
+                          \quad\Longleftrightarrow\quad i\in I.
+\]
+Thus we can select any subset of our list by a suitable choice of the parameter tuple.
+A class is \emph{monadically MSO-dependent} if no such formula has the independence property, for any fixed finite number of colors.
+
+Paszke and Pilipczuk~\cite{PP} proved a stronger quantitative bound on the number of subsets that counting MSO formulas can select on graphs of bounded cliquewidth.
+In the other direction they used parity to obtain the independence property for a formula on colored graphs of unbounded cliquewidth.
+For each fixed class of unbounded cliquewidth we can now dispense with the parity test, allowing the number of colors to depend on the class.
+This gives the equivalence of the first and third conditions in a conjecture of M\"ahlmann~\cite[Conjecture~40]{Mahlmann}, even without the assumption that the class is hereditary.
+
+\begin{corollary}\label{c:dependence}
+A class of finite graphs is monadically MSO-dependent if and only if it has bounded cliquewidth.
+In the case of unbounded cliquewidth we can witness the independence property by a formula with just two free vertex variables.
+\end{corollary}
+\begin{proof}
+Suppose first that the cliquewidth is bounded.
+If the class were monadically MSO-independent, it would MSO-transduce all graphs by M\"ahlmann's characterization~\cite[Lemma~5.4 of the full version]{Mahlmann}.
+This is impossible, since MSO transductions preserve bounded cliquewidth~\cite[Corollary~7.38]{CE}.
+
+Conversely, suppose the cliquewidth is unbounded, and take as~$\varphi(x,y)$ the formula defining adjacency in the transduction of \cref{t:main}.
+For each~$n$ apply the theorem with the bipartite graph whose two sides consist of the elements of~$\{1,\ldots,n\}$ and all subsets of this set, with membership as the edge relation.
+The vertices of this graph are vertices of the colored input graph.
+So the formula has the independence property, as claimed.
+\end{proof}
+
+\subsection{Two further questions}
+
+The use of colors in the last corollary is important for our argument.
+M\"ahlmann~\cite{Mahlmann} also asks whether for hereditary classes of unbounded cliquewidth one can already find a formula with the independence property in the language of graphs alone.
+Our proof uses the freedom to mark the cells of a grid independently, and it would be interesting to see how one could do without these marks.
+
+A second question concerns the use of set quantification.
+Gajarsk\'y, Pilipczuk and Toru\'nczyk~\cite[Conjecture~4]{GPT} ask whether from every class of unbounded cliquewidth one can obtain some subdivision of every wall by a first-order transduction.
+Here we do not have to recognize the two ends of a long subdivided edge by a formula.
+This makes it reasonable to ask for a first-order transduction.
+In our proof, already when we pass from disjoint paths to a matching we use set quantification to recognize the ends of the paths.
+Moreover, our paths lie in an auxiliary graph that we first have to construct in MSO.
+Can we already find the paths of a subdivided wall in a graph that we can describe by first-order formulas?

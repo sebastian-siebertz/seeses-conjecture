@@ -1,0 +1,246 @@
+\section{Finding a row that tells two columns apart}\label{sec:finite}
+
+We can now complete the proof of \cref{t:activation}.
+For each column~$a$ we run the same bounded search, as in \cref{sec:questions}.
+We call~$a$ the \emph{target} of the search.
+Whenever we find a row, we record in the color the entry of~$a$ on this row and whether the row is~$a$ itself.
+Recall that every column is also a row.
+
+Suppose that two distinct targets~$a,b$ still have the same color and list at the end of the search.
+Then, as we saw at the end of \cref{sec:questions}, the two searches must have followed the same branch and received the same answers at every step.
+In particular, they have found the same vertices, and the two columns agree on every known row.
+Moreover, neither~$a$ nor~$b$ is known, since otherwise the test for equality would have given different answers.
+
+We would like to find just one row on which~$a$ and~$b$ differ.
+By activation there is such a row~$t$ before both.
+If we knew~$b$, we could simply ask for the first row before~$a$ on which the two columns differ.
+In the search for~$a$, however, we cannot refer to~$b$ or to~$t$.
+In \cref{sec:agreement} we use the fact that the two searches give the same answers to tell whether the columns agree on any known set of rows.
+
+With the help of this test we will find a column that divides the rows separating~$a,b$ into two nonempty parts, according to whether it has a zero or a one on the row.
+We try both parts, and in the proof we follow the part containing~$t$.
+At each step we leave behind at least one more separating row, as in \cref{fig:sketch-divisions}.
+We shall see that after a bounded number of steps we can find one of the rows left behind.
+By recording the entries on this row in the colors of~$a$ and~$b$, we can then tell the two columns apart.
+
+\input{figures/overview/divisions}
+
+\subsection{Ruling out one more candidate}\label{sec:cover}
+
+Let us first look at the same idea with the roles of the rows and columns interchanged.
+Suppose that we want to find a column in a set~$D$.
+If we knew~$D$, we could simply ask for its first member.
+The difficulty is that we may need parameters we do not know to define~$D$.
+
+Think of the columns in~$D$ as the candidates we start with.
+As in recursive teaching, each example gives us a row and tells us which entry we want on this row.
+We prescribe the same entry whenever we use the same row.
+We rule out all columns with the other entry.
+We call the example \emph{useful} if it rules out at least one column of~$D$ that agreed with all the preceding examples.
+If every example is useful, the examples form an \emph{eluder sequence}~\cite[Definition~8]{Hanneke}.
+
+We also allow slightly more general tests than looking at a single row.
+Fix a finite nonempty list of first-order formulas~$T(\bar y,z)$ testing a column~$z$.
+An example consists of such a test with known parameters~$\bar y$ and a prescribed bit, where we read true as one and false as zero.
+We always prescribe the same bit for the same test with the same parameters.
+The useful examples again form an eluder sequence centered at any function giving the prescribed bits.
+
+We now adapt an argument of Dreier, M\"ahlmann and Toru\'nczyk~\cite[proof of Lemma~5.6]{DMT26}.
+After a bounded number of useful examples we can find a short list containing a column we have ruled out, even without knowing the parameters defining~$D$.
+We first use this result to find a column that divides the separating rows into two nonempty parts.
+We then interchange the roles of rows and columns to find one of the separating rows.
+
+\begin{lemma}\label{l:useful}
+Fix the list of tests and a first-order formula defining a set~$D(\bar u)$ of columns.
+There is a constant~$k$ with the following property.
+For any fixed bound on the number of examples, a bounded search takes the examples as input and returns a list of known columns.
+Whenever at least~$k$ examples are useful for~$D(\bar u)$, the list contains a column of~$D(\bar u)$ ruled out by one of the examples.
+We need not know~$\bar u$.
+The same holds with rows and columns interchanged.
+\end{lemma}
+
+\begin{proof}
+Recall how we coded a pair of indices by a single vertex of a grid.
+In a monadically dependent family we cannot code arbitrarily large arrays in this way by fixed first-order formulas, even if the row and column indices are tuples.
+For the connection between coding pairs and monadic dependence see Baldwin and Shelah~\cite{BS}, Shelah~\cite{Shelah} and Bonnet et al.~\cite[Theorem~13 and Lemma~53]{TwinIV}, and for the corresponding characterization of theories see Braunfeld and Laskowski~\cite{BL}.
+
+Here we use a second result of Dreier, M\"ahlmann and Toru\'nczyk~\cite[Lemma~5.11 and Lemmas~A.2 and~A.3]{DMT26}.
+It allows us to leave the tests above and to the left of each entry unspecified, see also Simon and Toru\'nczyk~\cite[Lemma~C.1]{ST}.
+There is a number~$p$ such that for every test~$T$ on our list and either bit~$i$ there is no square array of order~$p$ satisfying
+\[
+\begin{array}{@{}l@{\qquad}l@{\quad}l@{}}
+  d_{rs}\in D(\bar u_r),  & d_{rs}\notin D(\bar u_{r'})  & \text{for all } r'>r,\\[3pt]
+  T(\bar y_s,d_{rs})=i,   & T(\bar y_{s'},d_{rs})\ne i   & \text{for all } s'>s.
+\end{array}
+\]
+Here each entry~$d_{rs}$ is a single column of our matrix.
+It passes the two tests given by its row and column in the array, but fails the tests further down and further to the right.
+We take a common bound~$p$ for the finitely many tests and both bits.
+
+Let~$m$ be the number of test formulas and take~$k=2mp$.
+Try every sublist of~$p$ examples using one formula~$T$ and ruling out the same bit~$i$.
+For each such choice put the parameter tuples of the examples in reverse order, and use them as the column indices~$\bar y_1,\ldots,\bar y_p$ of an array.
+With these indices fixed, choose a rectangular array of maximum height satisfying the conditions above, as in the proof of~\cite[Lemma~5.6]{DMT26}.
+Its height may be zero and is less than~$p$.
+We can therefore try all possible heights by first-order tests and ask for the row indices and the entries by questions of the first kind.
+
+Now consider any set~$D(\bar u)$ for which at least~$k$ examples are useful.
+Among them there are~$p$ using the same formula and ruling out the same bit.
+Consider the array for this choice.
+If none of its entries belonged to~$D(\bar u)$, we could append a row indexed by~$\bar u$.
+Indeed, for each position we take a column in~$D(\bar u)$ that agreed with all earlier examples and was ruled out by the corresponding example.
+These earlier tests are now to its right.
+This is why we reversed the order in \cref{fig:sketch-finite-array}.
+\input{figures/overview/finite-array}
+
+This contradicts the choice of the height.
+Thus one of the entries belongs to~$D(\bar u)$.
+Every entry in column~$s$ of the array has the bit ruled out by the example indexing that column.
+Keeping the entries of all the arrays therefore gives us the desired list.
+The argument for rows is the same.
+\end{proof}
+
+For a first application, suppose we want to find a column different from our target~$a$ and passing a given test.
+We call any column other than~$a$ a \emph{rival}.
+The test itself may refer to~$a$, so we cannot simply ask for the first rival passing it.
+
+\begin{lemma}\label{l:rival}
+For a first-order test with~$a$ and known parameters, a bounded search either finds a known rival passing the test or finds earlier rows distinguishing~$a$ from every such rival.
+\end{lemma}
+
+\begin{proof}
+Let~$D$ consist of the rivals passing the test.
+Repeatedly ask for the first row before~$a$ on which some rival in~$D$ differs from~$a$ while agreeing with~$a$ on all the rows already chosen in this search.
+Show this row with the bit of~$a$.
+If there is no such row, the rows already chosen suffice, since by activation every rival differs from~$a$ on some earlier row.
+Otherwise, after~$k$ useful examples, apply \cref{l:useful} and test the columns returned.
+One of them belongs to~$D$.
+\end{proof}
+
+
+\par\Needspace{10\baselineskip}
+\subsection{Recognizing where two columns agree}\label{sec:agreement}
+
+We are ready to find a column that divides the separating rows as in \cref{fig:sketch-divisions}.
+We first explain how the search can learn something about the second column~$b$ without ever having to name~it.
+
+\begin{proof}[Proof of \cref{t:activation}]
+Fix an activation order that witnesses all the answers to the search we describe below.
+Suppose that two distinct targets receive the same final color and list.
+Fix a row~$t$ before both on which they differ.
+For the proof only, name the targets~$a,b$ so that~$a$ has zero on~$t$ and~$b$ has one.
+We describe the search for~$a$.
+The same search is run for every target.
+
+\paragraph{The agreement test.}
+For a known set~$H$ of rows ask for the first column before the target that agrees with it on all of~$H$.
+This is a question of the second kind, since every column is also a row.
+
+If~$a$ and~$b$ agree on~$H$, the earlier column qualifies as an answer for the later one.
+So at least the search for the later column gets an answer.
+Here we use that the two searches give the same answers throughout.
+Both must therefore get an answer, and it must be the same column~$d$.
+Conversely, if both searches return the same column~$d$, then~$a$ and~$b$ agree on~$H$, since both agree with~$d$ there.
+
+Thus the search for~$a$ simply checks whether the register is empty.
+For any other target~$b$ that ends up with the same color and list as~$a$, the register is nonempty precisely when~$a$ and~$b$ agree on~$H$.
+
+\paragraph{Dividing the separating rows.}
+Let~$F$ be any known set of rows containing~$t$.
+For a rival~$z$ write~$R(z)$ for the rows of~$F$ on which~$a$ and~$z$ differ.
+We shall find a bounded list of known columns, at least one of which takes both values on~$R(b)$.
+Suppose that every column we find is constant there.
+
+Consider only the rivals~$z$ that have a one somewhere in~$F$ where~$a$ has zero.
+This includes~$b$, as we see on~$t$.
+For each such~$z$ put
+\[
+  K(z)=\{z\}\cup\{w\text{ among these rivals}: z\text{ is constant on }R(w)\}.
+\]
+Thus every rival~$c$ that we find among these columns satisfies~$b\in K(c)$.
+We first show that~$c\notin K(b)$.
+We then use \cref{l:useful} to find a member of~$K(b)$, giving us a contradiction.
+
+\paragraph{Turning the comparison around.}
+Suppose that we find such a rival~$c$.
+It is constant, say with bit~$j$, on~$R(b)$.
+Ask the agreement question for both parts of~$F$ given by~$c$.
+It succeeds on exactly one, the part~$H$ where~$c$ has bit~$1-j$.
+Indeed, all rows of~$R(b)$ lie in the other part.
+This tells us~$j$ and gives us a known column~$d$ agreeing with~$a$ and~$b$ on~$H$.
+\input{figures/overview/agreement}
+
+To show that~$c\notin K(b)$, we have to find both values of~$b$ on~$R(c)$.
+Recall that~$c\ne b$, since~$c$ is known.
+Ask for the first row in~$F$ before the target where~$c$ has bit~$j$ and the target has bit~$1-j$.
+The row~$t$ works for one of the targets.
+Hence we get a common answer~$r$, a row of~$R(c)$ where~$b$ has bit~$1-j$.
+
+We still need a row of~$R(c)$ where~$b$ has bit~$j$.
+If~$j=1$, the row~$t$ itself works, since~$a$ has zero there and~$b,c$ have one.
+If~$j=0$, take any row of~$F$ where~$a$ has zero and~$c$ has one.
+There is such a row by our choice of rivals.
+It lies in~$H$, so~$b$ has zero there as well.
+Hence~$b$ takes both values on~$R(c)$, as claimed.
+
+\paragraph{Finding a member of~$K(b)$.}
+Start with the set~$P$ of all the rivals under consideration.
+We will keep~$b$ in~$P$ and at each step rule out at least one further member of~$K(b)$.
+We do not know~$b$, so we have to choose the examples without being able to test membership in~$K(b)$.
+
+Among~$z\in P$ look for one with~$P\cap K(z)$ minimal under inclusion.
+This is a first-order test with~$a$ and known parameters, since we can check inclusion one column at a time.
+Apply \cref{l:rival} to this test.
+There are two cases.
+
+If we get rows distinguishing~$a$ from all the minimizers, keep just the candidates in~$P$ agreeing with~$a$ on these rows.
+Since these are known rows, we keep~$b$.
+Before the step there was a minimizer~$z$ with~$P\cap K(z)\subseteq P\cap K(b)$, since we could start with~$b$ and go down to a minimal set.
+As~$z\in K(z)$, this minimizer itself is a member of~$K(b)$ that we have ruled out.
+
+If we get a known minimizer~$c$, make the comparisons above.
+Keep just the candidates agreeing with~$d$ on~$H$ and with~$a$ on~$r$.
+We keep~$b$ and lose~$c$.
+Every remaining candidate~$w$ agrees with~$a$ on~$H$, so~$c$ is constant on~$R(w)$.
+The new set is therefore a proper subset of the old~$P\cap K(c)$.
+If it contained the whole of the old~$P\cap K(b)$, this would contradict minimality.
+
+For example, consider the three rivals~$b,c,w$ in \cref{fig:sketch-agree}.
+Here~$K(b)=\{b,w\}$ and~$K(c)=\{b,c\}$.
+If we find the minimizer~$c$, the test on~$H$ rules out~$w$ because of row~$p$.
+
+The set~$K(b)$ is fixed throughout the search.
+Its members still in~$P$ are exactly those agreeing with the examples we have used to restrict~$P$.
+Each step therefore gives at least one useful example for~$K(b)$.
+Besides individual rows we use only the test of agreement with~$d$ on~$H$, with known parameters~$d,c$, the parameters for~$F$ and the bit~$j$.
+After a bounded number of steps \cref{l:useful} gives a list meeting~$K(b)$.
+Make the same comparisons for the rivals under consideration on this list.
+They show that none belongs to~$K(b)$, a contradiction.
+
+\paragraph{Finding a separating row.}
+For an arbitrary target the set~$P$ may become empty, or we may fail to obtain a unique side~$H$ or a row~$r$.
+In that case we stop the search for this~$F$.
+In every case we keep all the columns found.
+We have just proved that when the two targets give the same answers and~$t\in F$, one of these columns divides~$R(b)$ into two nonempty parts.
+
+Start with all rows and repeat the search on both parts of every division by a column we found.
+For the proof follow a division of the separating rows into two nonempty parts and keep the part containing~$t$.
+Each division gives a useful example for the set of rows separating~$a,b$ in the original matrix.
+The test is the column used for the division, and the prescribed bit is its entry on~$t$.
+At least one separating row that survived the earlier tests is ruled out.
+
+Now apply \cref{l:useful} with rows and columns interchanged.
+We do this on every path of the required length, prescribing the bits on the path and skipping inconsistent paths.
+On the path we followed we obtain a known row separating~$a,b$, the desired contradiction.
+
+\paragraph{Bounding the search.}
+In the last application of \cref{l:useful} we use just the formula saying that a row separates two columns, and the test reads a single entry of the row.
+We can therefore fix the required path length before we begin.
+This bounds the number of columns needed to define~$F$.
+We can now fix the number of steps needed for~$K(b)$, since neither its definition nor the list of tests in this application of \cref{l:useful} depends on~$P$.
+At each of these steps the preceding steps have already bounded the parameters needed to define~$P$, and hence we have a bound for the search in \cref{l:rival}.
+We can therefore try all the indicated choices in a bounded search, recording the answers on every branch.
+
+By \cref{sec:questions} we can run this search in MSO for all columns at once.
+The colors and lists are distinct as pairs, and all entries in the lists occur before their respective targets in one activation order.
+\end{proof}

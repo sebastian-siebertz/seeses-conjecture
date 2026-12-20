@@ -1,0 +1,152 @@
+\section{From three matchings to a grid}\label{sec:matchings}
+
+Our first aim is to give a sufficient condition for a class~$\cC$ of finite graphs to be universal.
+It is well known that for this it suffices to obtain arbitrarily large square grids by a single MSO transduction~\cite[proof of Lemma~6.7]{BC}.
+We will not repeat the argument here.
+
+We turn directly to the construction of such a grid from three matchings between two large disjoint sets of vertices~$P$ and~$Q$.
+We place the vertices of the grid in~$P$ and use the first matching to give each of them a copy in~$Q$.
+The other two matchings tell us how to move one step to the right or one step down in the grid.
+We shall see that it suffices to be able to define \emph{some} large matching between any two sufficiently large subsets of~$P$ and~$Q$, one on each side.
+
+\subsection{Matchings between large subsets}
+
+Let~$P$ and~$Q$ be disjoint sets of vertices of a graph~$G$ and let~$\varphi(x,y)$ be an MSO formula, possibly with unary parameters.
+We say that a matching between~$P$ and~$Q$ is \emph{available} by~$\varphi$ if there is a choice of the parameters such that~$\varphi$ defines precisely this matching when restricted to its two sets of endpoints.
+In particular, we do not require the matched pairs to be edges of~$G$.
+We may mark the two endpoint sets to remove all other pairs.
+Observe that, if a matching is available, then so is each of its submatchings.
+
+Let us first recall the following form of the finite Ramsey theorem~\cite{Ramsey}.
+We use the notation~$\binom{P}{a}$ for the family of all~$a$-element subsets of~$P$.
+Suppose that, for fixed~$a,b$ and a fixed number of colors, we color the pairs in
+\[
+                        \binom{P}{a}\times\binom{Q}{b}.
+\]
+
+Provided that~$P$ and~$Q$ are sufficiently large, we can find subsets of any prescribed sizes on which the coloring is constant.
+Indeed, we first keep a subset of~$P$ large enough for an application of Ramsey's theorem to~$a$-element sets.
+For every~$b$-element subset of~$Q$ we record the vector of its colors with all~$a$-element subsets of the set that we have kept.
+We apply Ramsey's theorem to these vectors on the second side and then to the resulting colors on the first side.
+
+We shall also use the following consequence of the Erd\H os-Szekeres theorem~\cite{ES}.
+Every list of~$n^2$ distinct elements of a linearly ordered set contains an increasing or a decreasing sublist of length~$n$.
+Here we may skip elements of the list, but we keep the remaining elements in the order in which they occur.
+
+Let us see how the two results help us obtain the three matchings that we need.
+We use Ramsey's theorem to pass to subsets on which the same increasing or decreasing matchings are available for all pairs of lists of a given length.
+We then use the Erd\H os-Szekeres theorem to find a pattern in which the matched vertices occur in the same order on both sides, possibly after reversing one of the orders.
+
+\begin{lemma}\label{l:ramsey}
+Suppose that in graphs~$G\in\cC$ we have pairs of disjoint sets~$P,Q\subseteq V(G)$ with~$\min\{|P|,|Q|\}$ arbitrarily large.
+Suppose further that there is an MSO formula~$\varphi(x,y)$ with unary parameters such that the following holds.
+For every positive integer~$h$ there is an integer~$s$ such that, for each of the given pairs and all sets~$X\subseteq P$ and~$Y\subseteq Q$ of size at least~$s$ each, a matching of size~$h$ between~$X$ and~$Y$ is available by~$\varphi$.
+Then~$\cC$ is universal.
+\end{lemma}
+
+\begin{proof}
+Fix an integer~$t\ge 2$ and let~$n=t^2$.
+We want to obtain a grid with~$t$ rows and~$t$ columns.
+For the proof only, fix arbitrary linear orders on~$P$ and~$Q$.
+For each pair of increasing lists of length~$n$, one from each side, we record two bits.
+The first tells us whether we can match the lists in the same order and the second whether we can match them in reverse order.
+This gives a coloring with at most four colors.
+
+Choose~$s$ as in the statement of the lemma for~$h=n^2$, increasing it to at least~$n^2$ if necessary.
+Starting with sufficiently large sets~$P$ and~$Q$, we obtain by Ramsey's theorem sets~$X\subseteq P$ and~$Y\subseteq Q$ of size~$s$ each on which the coloring is constant.
+Take an available matching of size~$n^2$ between~$X$ and~$Y$ and list its edges in increasing order of their endpoints in~$X$.
+By the Erd\H os-Szekeres theorem, the corresponding list of endpoints in~$Y$ contains an increasing or a decreasing sublist of length~$n$.
+For this pair of lists of length~$n$, at least one of the two bits is therefore one.
+Since the coloring is constant, the very same bit is one for \emph{every} pair of increasing lists of length~$n$ from~$X$ and~$Y$.
+Reversing the order on~$Y$ if necessary, we can thus match any two such lists in the same order.
+
+Let~$u_1,\ldots,u_s$ and~$v_1,\ldots,v_s$ be the vertices of~$X$ and~$Y$ in these orders.
+We use the first~$n$ vertices on each side for the grid and its copy.
+We keep these vertices fixed throughout.
+What we choose anew for each matching are the set parameters of~$\varphi$.
+By \cref{l:marks} we may use three separate lists of parameters in the same transduction.
+\begin{repeatfigure}
+\input{figures/overview/parameters}
+\end{repeatfigure}
+
+For the first matching~$M_0$ we match the first~$n$ vertices on each side in order, so that each~$u_i$ is paired with its copy~$v_i$.
+For the second matching~$M_1$ we omit~$u_n$ on the first side and~$v_1$ on the second.
+We append one spare vertex to each list so that we can apply the conclusion of the Ramsey argument to the two lists
+\[
+  (u_1,\ldots,u_{n-1},u_{n+1})\qquad\text{and}\qquad
+  (v_2,\ldots,v_n,v_{n+1}).
+\]
+For every~$i<n$, the vertices in position~$i$ are now~$u_i$ and~$v_{i+1}$.
+We choose the parameters to match the lists in order and discard the last pair by marking only the endpoints we want to keep.
+\input{figures/overview/monotone}
+
+For the third matching~$M_t$ we omit the last~$t$ vertices among~$u_1,\ldots,u_n$ and the first~$t$ among~$v_1,\ldots,v_n$.
+Since~$s\ge n^2\ge n+t$, we can append~$t$ spare vertices on each side.
+We again match the lists in order and discard the spare pairs.
+Thus, for each~$j\in\{0,1,t\}$, we have obtained exactly the matching
+\[
+    M_j=\{(u_i,v_{i+j}):1\le i\le n-j\}.
+\]
+
+To move from~$u_i$ to~$u_{i+j}$, we follow~$M_j$ to~$v_{i+j}$ and then~$M_0$ back to~$u_{i+j}$.
+Thus for~$j\in\{1,t\}$ the formula
+\[
+    \exists z\ \bigl(M_j(x,z)\wedge M_0(y,z)\bigr)
+\]
+defines a step of length~$j$ on the first list.
+When we arrange this list in a square with~$t$ vertices in each row, a step of length~$t$ takes us down one row.
+A step of length one takes us to the right, except at the end of a row.
+We therefore mark the last vertex of each row and omit the steps of length one starting at these vertices.
+\begin{repeatfigure}
+\input{figures/matchings}
+\end{repeatfigure}
+
+The same formulas work for every~$t$.
+Since we can obtain all finite graphs from arbitrarily large square grids by a single MSO transduction~\cite[proof of Lemma~6.7]{BC}, it follows by \cref{l:composition,l:uniform} that~$\cC$ is universal.
+\end{proof}
+
+We emphasize that there is no restriction on the dependence of~$s$ on~$h$ in \cref{l:ramsey}.
+In particular, to apply the lemma we may lose a large number of vertices when passing from a matrix to a matching.
+This will be useful in the next step.
+
+\subsection{Finding a matching in a matrix}\label{sec:patterns}
+
+We now give a sufficient condition for finding the matchings in \cref{l:ramsey}.
+Suppose that we have defined a zero-one matrix between two disjoint sets of vertices.
+We think of this matrix as a bipartite graph, with an edge for each one.
+Two rows are equal precisely when their vertices are \emph{twins}, that is, when they have the same neighbors on the other side.
+
+We use a theorem of Ding, Oporowski, Oxley and Vertigan~\cite[Corollary~2.4]{DOOV}.
+Alekseev~\cite{Alekseev} and Gravier, Maffray, Renault and Trotignon~\cite{GMRT} proved it independently, as discussed by Hons~\cite[Theorem~1]{Hons}.
+For every~$h$, a matrix with sufficiently many distinct rows contains, after reordering the selected rows and columns, an~$h\times h$ submatrix of one of the following three forms.
+\[
+   \underbrace{[i=j]}_{\text{matching}}\qquad\qquad
+   \underbrace{[i\ne j]}_{\text{co-matching}}\qquad\qquad
+   \underbrace{[i\le j]}_{\text{half-graph}}
+\]
+
+Here the entry in position~$(i,j)$ is one precisely when the condition in brackets holds.
+To apply the theorem we keep one vertex for each distinct row.
+There is no condition on the columns.
+The last matrix is also called a \emph{ladder}.
+The sets of ones in its columns are strictly increasing under inclusion, so we can read off the order of the columns even if we are only given the two sets of vertices.
+
+In fact, in all three cases we can recover the diagonal, which is exactly the matching that we need.
+\begin{repeatfigure}
+\input{figures/overview/diagonals}
+\end{repeatfigure}
+
+\begin{lemma}\label{l:matrix}
+For every MSO formula defining the entries of a zero-one matrix on two disjoint sets of vertices, there is an MSO formula with additional unary parameters with the following property.
+For every~$h$ there is an~$s$ such that a matching of size~$h$ between the row and column sets is available by this formula whenever the matrix has at least~$s$ distinct rows.
+\end{lemma}
+
+\begin{proof}
+Mark the two sets of vertices given by the theorem and, in the case of a co-matching, exchange zeros and ones on these sets.
+We can record this last choice by one more unary parameter.
+For each marked row consider the columns that have a one in this row and take the one whose set of ones among the marked rows is smallest under inclusion.
+In the identity matrix there is only one candidate.
+In the half-graph the candidates for row~$i$ are columns~$i,\ldots,h$, and the smallest set of ones belongs to column~$i$.
+The inclusion test is first-order once we have defined the entries, and it makes no reference to the orders or to~$h$.
+\end{proof}
+\FloatBarrier

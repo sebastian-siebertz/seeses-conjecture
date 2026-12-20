@@ -1,0 +1,62 @@
+\section{Countable graphs}\label{sec:countable}
+
+So far all our input graphs have been finite.
+Let us now consider a class~$\cC$ that may also contain countably infinite graphs.
+We use full MSO, that is, a set variable may take as its value any subset of the vertex set.
+We do not have a predicate that tells us whether such a set is finite.
+
+Courcelle's compactness theorem~\cite{CCompact} tells us that~$\cC$ has bounded cliquewidth if and only if the class of all finite induced subgraphs of graphs in~$\cC$ has bounded cliquewidth.
+We may take this equivalence as our definition of bounded cliquewidth for classes of countable graphs.
+As in the finite case, this is equivalent to being obtainable from a class of trees, now possibly infinite, by an MSO transduction~\cite[Proposition~2.4 and the discussion following it]{CXV}.
+
+At first sight one might think that we can now apply \cref{c:seese} directly to the class of finite induced subgraphs.
+Courcelle used this argument for weak MSO, where we quantify only over finite sets~\cite[Theorem~11.1]{CCompact}.
+The same argument works in full MSO if we can test whether a set is finite.
+We can then mark a finite set of vertices and restrict all quantifiers to this set.
+Courcelle also gave a reduction for locally finite graphs in full MSO~\cite[Proposition~9.3]{CXV}.
+
+For arbitrary countable graphs we can postpone the finiteness test until the very end.
+By then \cref{t:main} allows us to ask for an extra path whose vertices will witness that the final graph is finite.
+
+\CountableGraphs*
+\begin{proof}
+Let~$\cD$ consist of all finite induced subgraphs of graphs in~$\cC$.
+By compactness,~$\cD$ has unbounded cliquewidth.
+Fix a transduction as in \cref{t:main} for~$\cD$.
+
+Given a graph in~$\cC$, mark an arbitrary set of vertices and apply the transduction to the subgraph induced by this set.
+For this we restrict all quantifiers to the marked set, as in \cref{l:composition}.
+We obtain every finite graph, since we can choose any finite induced subgraph.
+We may also obtain infinite graphs.
+As in \cref{l:uniform}, we join two distinct vertices if the edge formula holds in either direction, so these too are simple undirected graphs.
+
+In the resulting graph we mark two disjoint sets~$D$ and~$P$.
+We want to keep the graph induced by~$D$, and use~$P$ only to check that~$D$ is finite.
+For this we impose the following two conditions.
+\begin{enumerate}
+\item The graph induced by~$P$ is connected, exactly two of its vertices have degree one and every other vertex has degree two in this graph.
+\item Every vertex of~$D$ has exactly one neighbor in~$P$ and no two vertices of~$D$ have the same neighbor in~$P$.
+\end{enumerate}
+We can check both conditions in MSO.
+For connectivity we require that every partition of~$P$ into two nonempty sets have an edge between the sets, as in \cref{l:reach}.
+Here we use full MSO, since either part may be infinite.
+
+The two vertices of degree one in~$P$ are joined by a finite path, by connectivity.
+Every vertex on this path already has all its neighbors in~$P$ accounted for.
+Thus no edge of the graph induced by~$P$ leaves the path and, again by connectivity, the path contains all of~$P$.
+The second condition gives an injection of~$D$ into~$P$.
+Hence~$D$ is finite.
+
+We output the graph induced by~$D$ if both conditions hold and the empty graph otherwise.
+Given any finite graph~$F$, add a disjoint path with at least as many vertices as~$F$ and at least two vertices in total.
+Join each vertex of~$F$ to a different vertex of this path, as in \cref{fig:finite}.
+The resulting graph is finite and so occurs among the intermediate outputs.
+Taking~$D=V(F)$ and marking the new path gives~$F$ as the final output.
+
+\input{figures/finite}
+
+We have thus obtained all finite graphs and only finite graphs.
+The last assertion now follows by backward translation as in \cref{l:backward}, since the MSO theory of all finite graphs is undecidable~\cite[Theorem~5.6]{CE}.
+\end{proof}
+
+\FloatBarrier

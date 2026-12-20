@@ -1,0 +1,42 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paper]
+ \node[fig title] at (1.3,1.14) {The matrix $E$};
+ \foreach \x/\name in {0/a,1/b,2/c,3/d}
+    \node at ({.82*\x},.58) {$\name$};
+ \foreach \i/\name in {0/x_1,1/x_2,2/a,3/b,4/c,5/d}{
+    \ifnum\i<2 \def\shade{blue!10}\else
+    \ifnum\i<3 \def\shade{teal!11}\else
+    \ifnum\i<4 \def\shade{ochre!12}\else
+      \def\shade{soft!50}\fi\fi\fi
+    \fill[\shade] (-.4,{-.53*\i+.247}) rectangle (2.86,{-.53*\i-.247});
+    \node at (-.86,{-.53*\i}) {$\name$};
+ }
+ \foreach \i/\a/\b/\c/\d in {0/1/0/0/0,1/0/1/1/1,2/0/1/0/0,3/1/0/1/0,4/0/1/0/1,5/0/0/1/0}{
+  \foreach \j/\bit in {0/\a,1/\b,2/\c,3/\d}
+   \node at ({.82*\j},{-.53*\i}) {$\bit$};
+ }
+ \begin{scope}[xshift=4.2cm]
+  \node[fig title] at (4.42,1.14) {Columns that still agree};
+  \foreach \x/\lab in {0/{After $x_1,x_2$},4.4/{After $a$},8.8/{After $b$}}
+      \node[fig text] at (\x,.53) {\lab};
+  \foreach \x/\y/\s/\pos/\h/\colorname in {
+    0/0/a/0/.30/blue,
+    0/1.76/{b,c,d}/1.76/.45/slate,
+    4.4/0/a/0/.30/blue,
+    4.4/.88/b/.88/.30/teal,
+    4.4/2.2/{c,d}/2.2/.45/slate,
+    8.8/0/a/0/.30/blue,
+    8.8/.88/b/.88/.30/teal,
+    8.8/1.76/c/1.76/.30/ochre,
+    8.8/2.64/d/2.64/.30/ochre}{
+      \node[draw=\colorname,fill=\colorname!7,rounded corners=3pt,inner sep=0pt,
+            minimum height=.61cm,minimum width=1.48cm] at (\x,-\y) {$\s$};
+   }
+   \foreach \x/\y/\z in {0/0/0,0/1.76/.88,0/1.76/2.2,4.4/0/0,4.4/.88/.88,4.4/2.2/1.76,4.4/2.2/2.64}
+       \draw[slate!75,arrow] ({\x+.78},-\y) -- ({\x+3.62},-\z);
+ \end{scope}
+\end{tikzpicture}
+\caption{At each stage we group together the columns that agree on the rows read so far. A column in a group of size one allows us to read its row. In this example we may finish by reading~$c$ and then~$d$, or by reading them in the reverse order.}
+\label{fig:activation}
+\end{figure}

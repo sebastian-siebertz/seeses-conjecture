@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper,
+   named/.style={circle,draw=ink,fill=soft!72,inner sep=.3pt,minimum size=7.6mm}]
+   \node[anchor=east] at (0,0) {$D$};
+   \node[anchor=east] at (0,-1.62) {$P$};
+   \foreach \i in {0,...,5}{
+     \coordinate (v\i) at ({1.46+2.05*\i},-1.62);
+   }
+   \draw[line width=1.1pt,teal] (v0)--(v5);
+   \foreach \name/\i in {a/1,b/2,c/3,d/4}{
+      \node[named] (\name) at ({1.46+2.05*\i},0) {$\name$};
+      \draw[ochre,line width=1pt,dashed] (\name)--(v\i);
+   }
+   \draw (a)--(b)--(c)--(d);
+   \draw (a) to[bend left=27] (c);
+   \foreach \i in {0,...,5}
+      \node[point,draw=teal,fill=white,minimum size=7pt] at (v\i) {};
+   \foreach \i in {0,5}
+      \node[point,draw=teal,fill=teal,minimum size=7pt] at (v\i) {};
+\end{tikzpicture}
+\caption{A finite path witnesses that the set~$D$ is finite. We check the degrees on the path using only the solid edges within~$P$. The dashed edges assign different path vertices to the four vertices of the graph from \cref{fig:diagonal}.}
+\label{fig:finite}
+\end{figure}

@@ -1,0 +1,55 @@
+\par\nopagebreak[2]\vspace{8pt}\noindent
+\begin{minipage}{\linewidth}
+\captionsetup{type=figure}
+\centering
+\begin{tikzpicture}[paper,
+  named/.style={circle,draw=ink,fill=soft!72,inner sep=.3pt,minimum size=6.9mm},
+  dot/.style={circle,draw=teal,fill=teal,inner sep=0pt,minimum size=5.1pt}]
+  \begin{scope}[xshift=.2cm]
+    \node[fig title] at (1.72,.69) {A graph on four vertices};
+    \node[named] (a) at (0,-1.47) {$a$};
+    \node[named] (b) at (1.77,-.32) {$b$};
+    \node[named] (c) at (1.77,-2.62) {$c$};
+    \node[named] (d) at (3.53,-2.62) {$d$};
+    \draw (a)--(b)--(c)--(d);
+    \draw[ochre,line width=1.5pt] (a)--(c);
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \node[fig title] at (1.47,.69) {Its adjacency matrix};
+    \foreach \i/\name in {0/a,1/b,2/c,3/d}{
+       \node[text=slate] at (-.39,{-.83*\i-.22}) {$\name$};
+       \node[text=slate] at ({.83*\i+.29},.27) {$\name$};
+    }
+    \foreach \i in {0,...,3}{
+      \foreach \j in {0,...,3}{
+        \coordinate (m\i\j) at ({.83*\j+.29},{-.83*\i-.22});
+      }
+    }
+    \foreach \i/\j in {0/1,0/2,1/0,1/2,2/0,2/1,2/3,3/2}
+      \node[text=teal] at (m\i\j) {$1$};
+    \foreach \i/\j in {0/0,0/3,1/1,1/3,2/2,3/0,3/1,3/3}
+      \node[text=slate] at (m\i\j) {$0$};
+    \draw[ochre,line width=1pt] (m02) circle (.245);
+    \draw[ink] (.07,.13)--(-.03,.13)--(-.03,-3.04)--(.07,-3.04)
+               (3,.13)--(3.1,.13)--(3.1,-3.04)--(3,-3.04);
+  \end{scope}
+  \begin{scope}[xshift=10.82cm]
+    \node[fig title] at (1.47,.69) {The marked grid};
+    \foreach \i in {0,...,3}{
+       \draw[guide,line width=.9pt] (0,{-.98*\i})--(2.94,{-.98*\i}) ({.98*\i},0)--({.98*\i},-2.94);
+       \foreach \j in {0,...,3}{
+          \coordinate (q\i\j) at ({.98*\j},{-.98*\i});
+       }
+    }
+    \draw[ochre,line width=1.4pt] (q00)--(q02)--(q22);
+    \foreach \i/\j in {0/3,1/3,3/0,3/1}
+      \node[vertex] at (q\i\j) {};
+    \foreach \i/\j in {0/1,0/2,1/0,1/2,2/0,2/1,2/3,3/2}
+      \node[dot] at (q\i\j) {};
+    \foreach \i/\name in {0/a,1/b,2/c,3/d}
+      \node[named] at (q\i\i) {$\name$};
+    \draw[ochre,line width=1pt] (q02) circle (.182);
+  \end{scope}
+\end{tikzpicture}
+\sketchcaption{fig:diagonal}{How to read a graph in a grid. We want to know whether~$a$ and~$c$ are adjacent. We follow the row of~$a$ and the column of~$c$ to their common vertex. It is marked with a solid dot, so the answer is yes.}
+\end{minipage}\par\vspace{8pt}

@@ -1,0 +1,49 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[paper]
+  \draw[guide] (0,1.58) -- (0,-2.16);
+  \foreach \offset/\prefix/\heading in {-3.85/a/Many disjoint paths,3.85/b/A small separator}{
+    \begin{scope}[xshift=\offset cm]
+      \node[fig title] at (0,1.54) {\heading};
+      \node at (-3.04,0) {$X$};
+      \node at (3.04,0) {$Y$};
+      \foreach \i/\y in {1/.85,2/0,3/-.85}{
+        \coordinate (\prefix L\i) at (-2.52,\y);
+        \coordinate (\prefix R\i) at (2.52,\y);
+        \coordinate (\prefix U\i) at (-1.28,\y);
+        \coordinate (\prefix W\i) at (1.28,\y);
+      }
+    \end{scope}
+  }
+  \begin{scope}[xshift=-3.85cm]
+    \foreach \i/\j in {1/2,2/3}
+      \draw[guide] (aU\i) -- (aU\j) (aW\i) -- (aW\j);
+    \foreach \i/\y/\col in {1/.68/ochre,2/.16/blue,3/-1.02/teal}{
+      \coordinate (c\i) at (0,\y);
+      \draw[\col,line width=1.25pt] (aL\i) -- (aU\i) -- (c\i) -- (aW\i) -- (aR\i);
+      \node[point] at (c\i) {};
+    }
+    \node[fig text] at (0,-1.78) {Mark the paths and match\\the two ends of each path.};
+  \end{scope}
+  \begin{scope}[xshift=3.85cm]
+    \fill[soft,rounded corners=5pt] (-.34,-1.08) rectangle (.34,1.08);
+    \node at (0,.76) {$S$};
+    \coordinate (s) at (0,0);
+    \foreach \i in {1,2,3}{
+      \draw[slate] (bL\i) -- (bU\i) (bW\i) -- (bR\i);
+      \draw[teal,arrow,shorten >=4pt] (bU\i) -- (s);
+      \draw[ochre,arrow,shorten >=4pt] (bW\i) -- (s);
+    }
+    \node[dark vertex,minimum size=7pt] at (s) {};
+    \node[fig text] at (0,-1.78) {Use~$S$ to order~$V$ and obtain\\a matching from a vertex-minor.};
+  \end{scope}
+  \foreach \p in {a,b}{
+    \foreach \i in {1,2,3}{
+      \foreach \j in {L,R} \node[dark vertex] at (\p\j\i) {};
+      \foreach \j in {U,W} \node[point] at (\p\j\i) {};
+    }
+  }
+\end{tikzpicture}
+\caption{Two ways to obtain a matching between~$X$ and~$Y$. On the left we pair the ends of three disjoint paths. On the right every path from~$X$ to~$Y$ meets~$S$. The arrows point to entries in the lists obtained from the opposite end. We use the order on~$S$ to order~$V$ and then the whole induced graph. This allows us to obtain a vertex-minor in which the matrix between~$X$ and~$Y$ has full rank.}
+\label{fig:paths-or-separator}
+\end{figure}

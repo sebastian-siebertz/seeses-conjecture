@@ -1,0 +1,25 @@
+\begin{proofpanel}
+  \foreach \x/\rank in {0/2,4.96/1,10.43/2}{
+    \begin{scope}[xshift=\x cm]
+      \foreach \j/\col in {0/c,1/y_1,2/y_2}
+        \node at (.7*\j,.61) {$\col$};
+      \foreach \i/\row in {0/x_1,1/x_2,2/a}
+        \node at (-.73,-.60*\i) {$\row$};
+      \skbits{0}{0}{0,0,0}
+      \skbits{0}{-.6}{1,0,0}
+      \skbits{0}{-1.2}{0,0,0}
+      \node[sk head] at (.58,-2.53) {Rank~$\rank$};
+    \end{scope}}
+  \node at (-.73,-1.80) {$b$};
+  \skbits{0}{-1.8}{0,1,0}
+  \draw[ochre,thick,rounded corners=2pt] (-1.02,-2.10) rectangle (1.74,-1.50);
+  \node at (12.53,.61) {$b$};
+  \foreach \i/\entry in {0/0,1/0,2/1}
+    \skbits{12.53}{-.60*\i}{\entry}
+  \draw[teal,thick,rounded corners=2pt] (12.19,-1.50) rectangle (12.87,.91);
+  \draw[sk step] (2.12,-.83)--(3.84,-.83);
+  \node[sk label] at (2.98,-.28) {Remove\\row~$b$};
+  \draw[sk step] (7.14,-.83)--(9.21,-.83);
+  \node[sk label] at (8.18,-.28) {Add\\column~$b$};
+\panelcaption{tight}{Moving~$b$ across a cut in \cref{fig:sketch-bridge}. The smallest tight set containing~$b$ is~$X\cup\{a,b\}$. When we delete~$b$, we lose the edge to~$y_1$. Putting~$b$ back on the other side brings the edge from~$a$ into the cut. Row~$a$ now distinguishes column~$b$ from all other columns across the cut.}
+\end{proofpanel}

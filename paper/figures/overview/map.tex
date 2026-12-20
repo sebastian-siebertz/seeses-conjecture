@@ -1,0 +1,28 @@
+\begin{proofpanel}
+  \node[sk head] at (1.72,1.58) {The two paths};
+  \node[sk head] at (7.47,1.58) {Two lists for each vertex};
+  \node[sk head] at (13.05,1.58) {The matching};
+  \fill[sk band] (.74,.76) rectangle (2.7,-1.67);
+  \node at (1.72,1.04) {$V$};
+  \foreach \i/\y in {1/.22,2/-1.11}{
+    \foreach \x/\v/\col/\name in {0/x/ochre/l,3.44/y/teal/r,11.86/x/ochre/p,14.24/y/teal/q}{
+      \node[sk vertex,minimum size=6.9mm,draw=\col,fill=\col!9] (\name\i) at (\x,\y) {$\v_{\i}$};}
+    \draw[blue,line width=1.1pt] (p\i)--(q\i);}
+  \node[sk vertex] (a) at (1.15,.22) {$a$};
+  \node[sk vertex] (b) at (2.29,.22) {$b$};
+  \node[sk vertex] (c) at (1.72,-1.11) {$c$};
+  \draw[thick] (l1)--(a)--(b)--(r1) (l2)--(c)--(r2);
+  \draw[sk step] (3.99,-.44)--(4.96,-.44);
+  \draw[sk step] (10.13,-.44)--(11.16,-.44);
+  \node[sk label,text=ochre] at (5.97,.94) {From~$X$};
+  \node[sk label,text=teal] at (8.97,.94) {From~$Y$};
+  \foreach \i/\v/\leftentry/\rightentry in {0/a/x_1/b,1/b/a/y_1,2/c/x_2/y_2}{
+    \begin{scope}[yshift={.25cm-.71cm*\i}]
+      \node[sk vertex] (mid) at (7.47,0) {$\v$};
+      \node[text=ochre] (leftlist) at (5.97,0) {$(\leftentry)$};
+      \node[text=teal] (rightlist) at (8.97,0) {$(\rightentry)$};
+      \draw[arrow,ochre] (mid)--(leftlist);
+      \draw[arrow,teal] (mid)--(rightlist);
+    \end{scope}}
+\panelcaption{map}{The two paths from \cref{fig:sketch-bridge} illustrate how the lists can give us a matching. We can use the same color throughout. Starting from~$X$, we describe~$b$ by~$a$, and starting from~$Y$, we describe it by~$y_1$. Joining each vertex to the entries of its two lists gives us exactly the two paths on the left. We match their endpoints and obtain the same pairs as in \cref{fig:sketch-bridge}.}
+\end{proofpanel}

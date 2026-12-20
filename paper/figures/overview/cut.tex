@@ -1,0 +1,33 @@
+\begin{proofpanel}
+  \node[sk head] at (2,1.92) {A cut of the graph};
+  \fill[soft!38,rounded corners=5pt] (-.05,-1.47) rectangle (1.92,1.47);
+  \fill[soft!38,rounded corners=5pt] (2.08,-1.47) rectangle (4.05,1.47);
+  \draw[slate,dashed,thick] (2,1.57)--(2,-1.57);
+  \foreach \i/\j/\y in {a/d/1,b/e/0,c/f/-1}{
+    \node[sk vertex] (\i) at (.65,\y) {$\i$};
+    \node[sk vertex] (\j) at (3.35,\y) {$\j$};}
+  \draw[slate] (a)--(b)--(c) (d)--(e)--(f);
+  \draw[teal,thick] (a)--(d) (a)--(e);
+  \draw[blue,thick] (b)--(d) (b)--(f);
+  \draw[ochre,thick] (c)--(e) (c)--(f);
+  \draw[sk step] (4.32,0)--(5.18,0);
+  \node[sk head] at (7.02,1.92) {Across the cut};
+  \foreach \j/\v in {0/d,1/e,2/f}
+    \node at (6.6+.82*\j,1.11) {$\v$};
+  \draw[guide] (5.55,.76)--(8.67,.76) (6.15,1.45)--(6.15,-1.45);
+  \foreach \i/\v/\col/\zeroindex in {0/a/teal/2,1/b/blue/1,2/c/ochre/0}{
+    \node[text=\col] at (5.81,.37-.73*\i) {$\v$};
+    \foreach \j in {0,1,2}{
+      \ifnum\j=\zeroindex
+        \node[sk cell,text=slate] at (6.6+.82*\j,.37-.73*\i) {$0$};
+      \else
+        \node[sk cell,fill=\col!13,text=\col] at (6.6+.82*\j,.37-.73*\i) {$1$};
+      \fi}}
+  \node[sk head] at (11.52,1.92) {Adding rows modulo two};
+  \node at (11.52,.62) {$\color{teal}(1,1,0)$};
+  \node at (10.34,-.03) {$+$};
+  \node at (11.52,-.03) {$\color{blue}(1,0,1)$};
+  \draw[slate] (10.04,-.42)--(12.99,-.42);
+  \node at (11.52,-.84) {$\color{ochre}(0,1,1)$};
+\panelcaption{cut}{The dashed line separates~$a,b,c$ from~$d,e,f$. The six edges crossing the cut give the six ones in the matrix. The first two rows are linearly independent and the third is their sum, so the cut-rank is~$2$.}
+\end{proofpanel}
